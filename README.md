@@ -2,6 +2,8 @@
 
 A lightweight, deterministic, Windows-friendly Python CLI for producing 9:16 vertical geography documentary YouTube Shorts (*"Strange borders, hidden geography, and forgotten places"*).
 
+![How geo-shorts Works](docs/workflow_infographic.jpg)
+
 - **Zero hidden LLM API calls or AI keys:** You author stories and `episode.json` directly with your top frontier model using [`prompts/story_director.md`](prompts/story_director.md); `geo-shorts` deterministically compiles the geospatial & motion-design production package.
 - **Zero paid APIs & zero native GIS compilation:** Pure-Python + prebuilt wheels (`pydantic`, `requests`, `shapely`, `typer`, `rich`, `pyyaml`) querying only free OpenStreetMap, Natural Earth, and Wikimedia Commons endpoints with disk caching and offline fallbacks.
 - **Built for DaVinci Resolve Free + Google Earth Studio beginners:** Outputs modular per-scene `.esp` + `.esb` bundles, clean-plate border reveal pairs, stitched `master.esp`, geometry-only dual-stroke glowing `.kml` layers, a self-contained Leaflet `preview_map.html`, commercial-safe Wikimedia Commons archival images (`ATTRIBUTION.md`), beat-by-beat `edit_sheet.md`, and a Fusion 3D Track Point converter (`resolve-track`).
@@ -65,6 +67,7 @@ episodes/<slug>/
 ---
 
 ## Documentation
+- [`docs/workflow_infographic.jpg`](docs/workflow_infographic.jpg) — One-page visual overview of the 5-step `geo-shorts` workflow
 - [`docs/geo-shorts_quickstart_guide.pdf`](docs/geo-shorts_quickstart_guide.pdf) — Printable 4-page visual quickstart guide & CLI cheat sheet
 - [`docs/GES_GUIDE.md`](docs/GES_GUIDE.md) — Click-by-click beginner guide for Google Earth Studio & DaVinci Resolve Free
 - [`docs/ESP_SCHEMA.md`](docs/ESP_SCHEMA.md) — Verified `.esp` / `.esb` JSON schema, coordinate math, and calibration details
