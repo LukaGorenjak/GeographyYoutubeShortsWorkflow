@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>fort_montgomery - Orbital Plunge to Island Point</name>
+    <name>fort_montgomery - USA Hover to Island Point Dive</name>
     <Style id="us_canada_border_real_outer">
       <LineStyle>
         <color>cc1b100b</color>

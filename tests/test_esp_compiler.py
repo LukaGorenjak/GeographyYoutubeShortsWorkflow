@@ -152,3 +152,46 @@ def test_compile_episode_clean_plates_master_and_esb(tmp_path: Path) -> None:
     for esp_p in out_dir.glob("*.esp"):
         rep = validate_esp_file(esp_p)
         assert rep.ok, rep.errors
+
+
+def test_fly_to_continental_dive_converges_horizontally_while_high() -> None:
+    scene = SceneSpec.model_validate(
+        {
+            "id": "usa_dive",
+            "name": "USA Hover to Fort Dive",
+            "duration_sec": 5.0,
+            "vo_lines": ["Continental dive test."],
+            "camera_module": "fly_to",
+            "camera_params": {
+                "start_lat": 39.8,
+                "start_lon": -96.5,
+                "start_altitude_m": 5_800_000.0,
+                "end_lat": 45.00606,
+                "end_lon": -73.3488,
+                "end_altitude_m": 2800.0,
+                "cruise_altitude_m": 5_800_000.0,
+                "start_tilt": 0.0,
+                "end_tilt": 32.0,
+                "start_heading": 0.0,
+                "end_heading": 0.0,
+                "easing": "ease_in_out",
+            },
+        }
+    )
+    track = compile_camera_track(scene, width=1080, height=1920, fps=30, handle_frames=15)
+    first = track.keyframes[0]
+    mid = track.keyframes[len(track.keyframes) // 2]
+    last = track.keyframes[-1]
+
+    # Starts high over continental USA and lands near Fort Montgomery
+    assert first.altitude_m > 5_000_000.0
+    assert -100.0 < first.lon < -92.0
+    assert last.altitude_m < 3_200.0
+    assert abs(last.lon - (-73.3488)) < 0.05
+
+    # By the time altitude drops below 100 km, camera is already close to target (no low-altitude ground skim)
+    low_kfs = [k for k in track.keyframes if k.altitude_m < 100_000.0]
+    assert low_kfs
+    assert abs(low_kfs[0].lon - (-73.3488)) < 1.0
+    assert mid.tilt_deg < 20.0
+

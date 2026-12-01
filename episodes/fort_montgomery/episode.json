@@ -202,23 +202,26 @@
   "scenes": [
     {
       "id": "hook_dive",
-      "name": "Orbital Plunge to Island Point",
+      "name": "USA Hover to Island Point Dive",
       "duration_sec": 5.0,
       "vo_lines": [
         "In 1816, America built a massive stone fortress to guard against Canada—accidentally on the Canadian side of the border."
       ],
-      "camera_module": "globe_dive",
+      "camera_module": "fly_to",
       "camera_params": {
-        "lat": 45.00606,
-        "lon": -73.3488,
-        "target_elevation_m": 34.0,
-        "start_altitude_m": 420000.0,
+        "start_lat": 39.8,
+        "start_lon": -96.5,
+        "start_altitude_m": 5800000.0,
+        "end_lat": 45.00606,
+        "end_lon": -73.3488,
         "end_altitude_m": 2800.0,
+        "cruise_altitude_m": 5800000.0,
+        "target_elevation_m": 34.0,
         "start_tilt": 0.0,
         "end_tilt": 32.0,
-        "start_heading": 15.0,
+        "start_heading": 0.0,
         "end_heading": 0.0,
-        "easing": "dramatic_dive"
+        "easing": "ease_in_out"
       },
       "mood": "crisp_documentary",
       "transition_in": "cut",

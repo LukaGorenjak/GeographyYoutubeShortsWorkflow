@@ -304,15 +304,23 @@ def compile_camera_track(
         tilt_start = p.start_tilt if p.start_tilt is not None else (p.tilt or 35.0)
         tilt_end = p.end_tilt if p.end_tilt is not None else tilt_start
 
+        alt_span = alt_end - alt_start
         for f in frames:
             u = _normalized_beat_u(f, handle_frames, beat_frames, p.easing)
             u_c = clamp(u, 0.0, 1.0)
-            pt_lat, pt_lon = interpolate_geodesic(p.start_lat, p.start_lon, p.end_lat, p.end_lon, u_c)
             base_alt = _exp_lerp(alt_start, alt_end, u_c)
+            # Altitude-coupled horizontal progress keeps screen-space motion uniform
+            # during continental-to-local dives and reduces smoothly to u_c when alt_start ~= alt_end.
+            if abs(alt_span) > 1.0:
+                u_pos = clamp((base_alt - alt_start) / alt_span, 0.0, 1.0)
+            else:
+                u_pos = u_c
+            pt_lat, pt_lon = interpolate_geodesic(p.start_lat, p.start_lon, p.end_lat, p.end_lon, u_pos)
             arc_bump = 4.0 * u_c * (1.0 - u_c) * max(0.0, cruise_alt - max(alt_start, alt_end))
             alt_above = max(50.0, (base_alt + arc_bump) - p.target_elevation_m)
             hdg = lerp_angle_deg(hdg_start, hdg_end, u_c)
-            tilt = clamp(tilt_start + (tilt_end - tilt_start) * u_c, 0.0, 86.0)
+            tilt_u = u_c**1.5 if alt_start > alt_end * 10.0 else u_c
+            tilt = clamp(tilt_start + (tilt_end - tilt_start) * tilt_u, 0.0, 86.0)
             az = (hdg + 180.0) % 360.0
             cam_lat, cam_lon, cam_alt, cam_hdg, cam_tilt = camera_pose_for_target(
                 pt_lat, pt_lon, p.target_elevation_m, alt_above, az, tilt, fov, bias_y

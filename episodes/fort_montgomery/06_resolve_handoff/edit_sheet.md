@@ -19,10 +19,10 @@
 
 ## Beat-by-Beat Edit Plan
 
-### Beat 1: Orbital Plunge to Island Point (`0:00.0 – 0:05.0` | `5.0s`)
+### Beat 1: USA Hover to Island Point Dive (`0:00.0 – 0:05.0` | `5.0s`)
 
 - **Voiceover (`A1`):** In 1816, America built a massive stone fortress to guard against Canada—accidentally on the Canadian side of the border.
-- **Camera Module & Mood:** `globe_dive` · `crisp_documentary` (Total `.esp` frames: `180` incl. `15f` head/tail handles; active beat frames `15–165`)
+- **Camera Module & Mood:** `fly_to` · `crisp_documentary` (Total `.esp` frames: `180` incl. `15f` head/tail handles; active beat frames `15–165`)
 - **Earth Studio Project:** `02_earth_studio_esp/01_hook_dive.esp` *(or drag-and-drop `02_earth_studio_esp/01_hook_dive.esb`)*
 - **Active KML Layers:** `us_canada_border_real`, `fort_focus_ring` (combined: `03_kml_layers/scenes/01_hook_dive.kml`)
 - **3D Track Points (`V4` Fusion):** `Fort Montgomery` (45.00606, -73.34880) -> *FORT BLUNDER (1816)*; `Canada Label` (45.01750, -73.34880) -> *CANADA (QUEBEC) + Flag*; `USA Label` (44.99200, -73.34880) -> *UNITED STATES (NEW YORK) + Flag*
