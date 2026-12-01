@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Actual US-Canada Border (1842 Treaty / Collins-Valentine Line)</name>
+    <Style id="us_canada_border_real_outer">
+      <LineStyle>
+        <color>cc1b100b</color>
+        <width>13.00</width>
+      </LineStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="us_canada_border_real_inner">
+      <LineStyle>
+        <color>ff303bff</color>
+        <width>5.00</width>
+      </LineStyle>
+      <PolyStyle>
+        <fill>0</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>Actual US-Canada Border (1842 Treaty / Collins-Valentine Line)</name>
+      <description>Real international boundary fetched from OpenStreetMap curving ~0.75 miles north of the true 45th parallel across Rouses Point and Lake Champlain.</description>
+      <Placemark>
+        <name>us_canada_border_real_casing_1</name>
+        <styleUrl>#us_canada_border_real_outer</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.4200000,45.0095541,0.0 -73.4179269,45.0095922,0.0 -73.4143381,45.0096561,0.0 -73.4106178,45.0097365,0.0 -73.4081933,45.0097675,0.0 -73.4004153,45.0099119,0.0 -73.4003014,45.0099147,0.0 -73.3994403,45.0099286,0.0 -73.3911289,45.0100786,0.0 -73.3763950,45.0102647,0.0 -73.3712444,45.0103286,0.0 -73.3694560,45.0103515,0.0 -73.3674482,45.0103772,0.0 -73.3580625,45.0104972,0.0 -73.3530328,45.0105594,0.0 -73.3513550,45.0105817,0.0 -73.3436272,45.0107187,0.0 -73.3431662,45.0107247,0.0 -73.3354788,45.0108350,0.0 -73.3352773,45.0108379,0.0 -73.3350300,45.0108414,0.0 -73.3286739,45.0109681,0.0 -73.3258569,45.0110236,0.0 -73.3202597,45.0111319,0.0 -73.3169125,45.0111986,0.0 -73.3081181,45.0113719,0.0 -73.3079178,45.0113736,0.0 -73.3048983,45.0114347,0.0 -73.3031733,45.0114681,0.0 -73.2963372,45.0116014,0.0 -73.2960844,45.0116042,0.0 -73.2935039,45.0116542,0.0 -73.2883064,45.0117542,0.0 -73.2822056,45.0118733,0.0 -73.2807064,45.0119014,0.0 -73.2801147,45.0119125,0.0 -73.2800000,45.0119147,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>us_canada_border_real_line_1</name>
+        <styleUrl>#us_canada_border_real_inner</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.4200000,45.0095541,0.0 -73.4179269,45.0095922,0.0 -73.4143381,45.0096561,0.0 -73.4106178,45.0097365,0.0 -73.4081933,45.0097675,0.0 -73.4004153,45.0099119,0.0 -73.4003014,45.0099147,0.0 -73.3994403,45.0099286,0.0 -73.3911289,45.0100786,0.0 -73.3763950,45.0102647,0.0 -73.3712444,45.0103286,0.0 -73.3694560,45.0103515,0.0 -73.3674482,45.0103772,0.0 -73.3580625,45.0104972,0.0 -73.3530328,45.0105594,0.0 -73.3513550,45.0105817,0.0 -73.3436272,45.0107187,0.0 -73.3431662,45.0107247,0.0 -73.3354788,45.0108350,0.0 -73.3352773,45.0108379,0.0 -73.3350300,45.0108414,0.0 -73.3286739,45.0109681,0.0 -73.3258569,45.0110236,0.0 -73.3202597,45.0111319,0.0 -73.3169125,45.0111986,0.0 -73.3081181,45.0113719,0.0 -73.3079178,45.0113736,0.0 -73.3048983,45.0114347,0.0 -73.3031733,45.0114681,0.0 -73.2963372,45.0116014,0.0 -73.2960844,45.0116042,0.0 -73.2935039,45.0116542,0.0 -73.2883064,45.0117542,0.0 -73.2822056,45.0118733,0.0 -73.2807064,45.0119014,0.0 -73.2801147,45.0119125,0.0 -73.2800000,45.0119147,0.0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

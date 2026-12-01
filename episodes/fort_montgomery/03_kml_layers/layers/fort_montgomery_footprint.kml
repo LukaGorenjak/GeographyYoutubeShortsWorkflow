@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Fort Montgomery / Fort Blunder Footprint (Island Point)</name>
+    <Style id="fort_montgomery_footprint_outer">
+      <LineStyle>
+        <color>cc221409</color>
+        <width>9.60</width>
+      </LineStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="fort_montgomery_footprint_inner">
+      <LineStyle>
+        <color>ffffe500</color>
+        <width>4.00</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>38ffe500</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>Fort Montgomery / Fort Blunder Footprint (Island Point)</name>
+      <description>Exact polygonal perimeter of Fort Montgomery ruins on Island Point fetched from OpenStreetMap way 185378466.</description>
+      <Placemark>
+        <name>fort_montgomery_footprint_casing_1</name>
+        <styleUrl>#fort_montgomery_footprint_outer</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3497547,45.0056823,0.0 -73.3497168,45.0054426,0.0 -73.3492112,45.0055182,0.0 -73.3491886,45.0055892,0.0 -73.3487835,45.0055915,0.0 -73.3487640,45.0055250,0.0 -73.3485112,45.0054930,0.0 -73.3484302,45.0056029,0.0 -73.3484710,45.0056662,0.0 -73.3482390,45.0058390,0.0 -73.3481406,45.0058193,0.0 -73.3480316,45.0058756,0.0 -73.3480946,45.0059620,0.0 -73.3481957,45.0059838,0.0 -73.3482562,45.0061335,0.0 -73.3481140,45.0062888,0.0 -73.3481273,45.0063695,0.0 -73.3482934,45.0064860,0.0 -73.3484354,45.0064601,0.0 -73.3485834,45.0063616,0.0 -73.3488957,45.0064453,0.0 -73.3491352,45.0066386,0.0 -73.3493748,45.0065189,0.0 -73.3492756,45.0063016,0.0 -73.3495514,45.0056567,0.0 -73.3497547,45.0056823,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>fort_montgomery_footprint_poly_1</name>
+        <styleUrl>#fort_montgomery_footprint_inner</styleUrl>
+        <Polygon>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-73.3497547,45.0056823,0.0 -73.3497168,45.0054426,0.0 -73.3492112,45.0055182,0.0 -73.3491886,45.0055892,0.0 -73.3487835,45.0055915,0.0 -73.3487640,45.0055250,0.0 -73.3485112,45.0054930,0.0 -73.3484302,45.0056029,0.0 -73.3484710,45.0056662,0.0 -73.3482390,45.0058390,0.0 -73.3481406,45.0058193,0.0 -73.3480316,45.0058756,0.0 -73.3480946,45.0059620,0.0 -73.3481957,45.0059838,0.0 -73.3482562,45.0061335,0.0 -73.3481140,45.0062888,0.0 -73.3481273,45.0063695,0.0 -73.3482934,45.0064860,0.0 -73.3484354,45.0064601,0.0 -73.3485834,45.0063616,0.0 -73.3488957,45.0064453,0.0 -73.3491352,45.0066386,0.0 -73.3493748,45.0065189,0.0 -73.3492756,45.0063016,0.0 -73.3495514,45.0056567,0.0 -73.3497547,45.0056823,0.0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

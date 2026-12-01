@@ -1,0 +1,332 @@
+{
+	Tools = ordered() {
+		Track_Fort_Montgomery = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Fort_Montgomery_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 180, 100 } },
+		},
+		Track_Fort_Montgomery_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Fort_Montgomery_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Fort_Montgomery_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Fort_Montgomery_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Fort_Montgomery_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Canada_Label = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Canada_Label_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 400, 100 } },
+		},
+		Track_Canada_Label_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Canada_Label_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Canada_Label_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Canada_Label_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Canada_Label_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_USA_Label = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_USA_Label_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 620, 100 } },
+		},
+		Track_USA_Label_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_USA_Label_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_USA_Label_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_USA_Label_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_USA_Label_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_True_45th_Parallel = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_True_45th_Parallel_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 840, 100 } },
+		},
+		Track_True_45th_Parallel_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_True_45th_Parallel_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_True_45th_Parallel_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_True_45th_Parallel_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_True_45th_Parallel_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Offset_Distance = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Offset_Distance_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1060, 100 } },
+		},
+		Track_Offset_Distance_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Offset_Distance_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Offset_Distance_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Offset_Distance_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Offset_Distance_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Border_Crossing_Point = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Border_Crossing_Point_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1280, 100 } },
+		},
+		Track_Border_Crossing_Point_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Border_Crossing_Point_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Border_Crossing_Point_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Border_Crossing_Point_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Border_Crossing_Point_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Webster_Ashburton_Line = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Webster_Ashburton_Line_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1500, 100 } },
+		},
+		Track_Webster_Ashburton_Line_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Webster_Ashburton_Line_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Webster_Ashburton_Line_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Webster_Ashburton_Line_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Webster_Ashburton_Line_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Rouses_Point_Bridge = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Rouses_Point_Bridge_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1720, 100 } },
+		},
+		Track_Rouses_Point_Bridge_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Rouses_Point_Bridge_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Rouses_Point_Bridge_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Rouses_Point_Bridge_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Rouses_Point_Bridge_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Underlay_fort_montgomery_placeholder = Underlay {
+			NameSet = true,
+			ViewInfo = UnderlayInfo {
+				Pos = { 950, 100 },
+				Size = { 1840, 150 },
+			},
+			Colors = { TileColor = { R = 0.14, G = 0.38, B = 0.62 }, },
+		},
+	},
+}

@@ -1,0 +1,546 @@
+{
+  "schema_version": "1.0",
+  "slug": "fort_montgomery",
+  "title": "Fort Blunder: The U.S. Fort Built Inside Canada",
+  "subtitle": "How a 1770s surveying error bent the US-Canada border on Lake Champlain",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "handle_frames": 15,
+  "export_master_esp": true,
+  "export_esb_bundles": true,
+  "safe_zone_bias_y": 0.08,
+  "fact_dossier": {
+    "summary": "After the War of 1812, the United States began constructing an octagonal stone fort in 1816 on Island Point at the northern outlet of Lake Champlain (Rouses Point, NY) to defend against British Canada. An 1818 joint resurvey discovered the true 45th parallel ran roughly 0.75 miles south of the flawed 1771-1773 Collins-Valentine line, placing the unfinished fort inside Canadian territory. Abandoned as 'Fort Blunder,' the site was transferred to the U.S. when the 1842 Webster-Ashburton Treaty ratified the northward-drifting boundary, allowing construction of the massive masonry Fort Montgomery (1844-1871), whose ruins still stand on the lake today.",
+    "facts": [
+      {
+        "date_or_metric": "1771-1773",
+        "claim": "Royal surveyors John Collins and Thomas Valentine marked the 45th parallel between Quebec and New York with stone monuments, accidentally drifting up to ~0.75 miles (1.21 km) north near Lake Champlain.",
+        "source": "Webster-Ashburton Treaty & Fort Montgomery (Lake Champlain), Wikipedia / NRHP #77000937"
+      },
+      {
+        "date_or_metric": "1816-1818",
+        "claim": "The U.S. Army began an unnamed octagonal fort with 30-foot walls on Island Point; President James Monroe inspected it in July 1817 before an 1818 resurvey revealed the fort sat north of the true 45th parallel in British Canada.",
+        "source": "National Register of Historic Places (NRHP #77000937); Millard (2009), Bastions on the Border"
+      },
+      {
+        "date_or_metric": "45.00606 N, -73.34880 W",
+        "claim": "Fort Montgomery sits 0.67 km (0.42 mi) north of the true 45.00000 N parallel, while the real US-Canada international border lies directly north at ~45.01062 N (~1.18 km / 0.73 mi north of 45 N, rising to 45.01215 N / 0.84 mi in Vermont).",
+        "source": "OpenStreetMap (way 185378466; relations 148838 & 1428125); USGS"
+      },
+      {
+        "date_or_metric": "August 9, 1842",
+        "claim": "The Webster-Ashburton Treaty (Daniel Webster & Lord Ashburton) formally ratified the crooked Collins-Valentine line so the U.S. retained strategically vital Island Point.",
+        "source": "Webster-Ashburton Treaty (1842), U.S. Department of State Office of the Historian"
+      },
+      {
+        "date_or_metric": "1844-1871 & 1936-1937",
+        "claim": "The U.S. built Third System masonry Fort Montgomery (48-foot walls, wet moat, 125-gun capacity) on the site. Auctioned in 1926, much of its stonework was demolished in 1936-1937 as fill for the Rouses Point Bridge; two southern bastions remain today.",
+        "source": "NRHP #77000937; Preservation League of New York State ('Seven to Save', 2008)"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fort_Montgomery_(Lake_Champlain)",
+      "https://en.wikipedia.org/wiki/Webster%E2%80%93Ashburton_Treaty",
+      "https://www.openstreetmap.org/way/185378466",
+      "https://commons.wikimedia.org/wiki/File:Fort_Montgomery_Rouses_Point_NY.jpg"
+    ]
+  },
+  "kml_layers": {
+    "us_canada_border_real": {
+      "name": "Actual US-Canada Border (1842 Treaty / Collins-Valentine Line)",
+      "description": "Real international boundary fetched from OpenStreetMap curving ~0.75 miles north of the true 45th parallel across Rouses Point and Lake Champlain.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "international_border",
+        "admin_level": 2,
+        "bbox": [44.995, -73.42, 45.025, -73.28],
+        "simplify_tolerance_m": 0.0,
+        "fallback_geometry_type": "polyline",
+        "fallback_coords": [
+          [45.00974, -73.41062],
+          [45.01012, -73.38800],
+          [45.01035, -73.36946],
+          [45.01058, -73.35136],
+          [45.01072, -73.34317],
+          [45.01084, -73.33528],
+          [45.01140, -73.30500],
+          [45.01215, -73.28000]
+        ]
+      },
+      "style": {
+        "line_color": "#FF3B30",
+        "line_opacity": 1.0,
+        "line_width": 5.0,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.8,
+        "glow_width_multiplier": 2.6
+      }
+    },
+    "true_45th_parallel": {
+      "name": "True 45.0000° N Parallel (Original Intended Border)",
+      "description": "Exact mathematical 45th parallel of north latitude showing where the border was legally supposed to run before the surveying error.",
+      "source": "procedural",
+      "procedural": {
+        "kind": "parallel",
+        "lat": 45.0,
+        "lon_min": -73.42,
+        "lon_max": -73.28,
+        "sample_points": 80
+      },
+      "style": {
+        "line_color": "#FFD60A",
+        "line_opacity": 0.98,
+        "line_width": 4.0,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.72,
+        "glow_width_multiplier": 2.5
+      }
+    },
+    "blunder_gap_zone": {
+      "name": "The 0.75-Mile Surveying Blunder Strip",
+      "description": "Shaded territory strip between the true 45th parallel and the shifted real US-Canada border that put Fort Blunder inside Canada until 1842.",
+      "source": "procedural",
+      "procedural": {
+        "kind": "gap_polygon",
+        "top_layer_id": "us_canada_border_real",
+        "bottom_layer_id": "true_45th_parallel",
+        "lon_min": -73.405,
+        "lon_max": -73.295
+      },
+      "style": {
+        "line_color": "#FF9F0A",
+        "line_opacity": 0.65,
+        "line_width": 2.0,
+        "glow_enabled": false,
+        "fill_color": "#FF3B30",
+        "fill_opacity": 0.24
+      }
+    },
+    "fort_montgomery_footprint": {
+      "name": "Fort Montgomery / Fort Blunder Footprint (Island Point)",
+      "description": "Exact polygonal perimeter of Fort Montgomery ruins on Island Point fetched from OpenStreetMap way 185378466.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "landmark_polygon",
+        "osm_id": 185378466,
+        "osm_type": "way",
+        "name": "Fort Montgomery",
+        "bbox": [45.004, -73.352, 45.008, -73.346],
+        "fallback_geometry_type": "polygon",
+        "fallback_coords": [
+          [45.00544, -73.34972],
+          [45.00552, -73.34921],
+          [45.00575, -73.34845],
+          [45.00632, -73.34822],
+          [45.00662, -73.34890],
+          [45.00628, -73.34968],
+          [45.00544, -73.34972]
+        ]
+      },
+      "style": {
+        "line_color": "#00E5FF",
+        "line_opacity": 1.0,
+        "line_width": 4.0,
+        "glow_enabled": true,
+        "glow_color": "#091422",
+        "glow_opacity": 0.8,
+        "glow_width_multiplier": 2.4,
+        "fill_color": "#00E5FF",
+        "fill_opacity": 0.22
+      }
+    },
+    "fort_focus_ring": {
+      "name": "Island Point Target Rings",
+      "description": "Concentric geodesic highlight rings framing Fort Montgomery from regional and oblique altitudes.",
+      "source": "procedural",
+      "procedural": {
+        "kind": "focus_ring",
+        "lat": 45.00606,
+        "lon": -73.3488,
+        "radius_m": 150.0,
+        "rings": 2,
+        "ring_step_ratio": 1.55,
+        "sample_points": 64
+      },
+      "style": {
+        "line_color": "#00E5FF",
+        "line_opacity": 0.85,
+        "line_width": 2.8,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.2
+      }
+    },
+    "offset_distance_callout": {
+      "name": "0.75-Mile Offset Measurement Line",
+      "description": "Clean north-south measurement line spanning from the true 45.0000 N parallel to the real US-Canada border beside Fort Montgomery.",
+      "source": "procedural",
+      "procedural": {
+        "kind": "distance_callout_line",
+        "coords": [
+          [45.0, -73.356],
+          [45.01055, -73.356]
+        ],
+        "tick_length_m": 160.0,
+        "sample_points": 24
+      },
+      "style": {
+        "line_color": "#FFFFFF",
+        "line_opacity": 0.95,
+        "line_width": 3.2,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.8,
+        "glow_width_multiplier": 2.4
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook_dive",
+      "name": "Orbital Plunge to Island Point",
+      "duration_sec": 5.0,
+      "vo_lines": [
+        "In 1816, America built a massive stone fortress to guard against Canada—accidentally on the Canadian side of the border."
+      ],
+      "camera_module": "globe_dive",
+      "camera_params": {
+        "lat": 45.00606,
+        "lon": -73.3488,
+        "target_elevation_m": 34.0,
+        "start_altitude_m": 420000.0,
+        "end_altitude_m": 2800.0,
+        "start_tilt": 0.0,
+        "end_tilt": 32.0,
+        "start_heading": 15.0,
+        "end_heading": 0.0,
+        "easing": "dramatic_dive"
+      },
+      "mood": "crisp_documentary",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "us_canada_border_real",
+        "fort_focus_ring"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Fort Montgomery",
+          "lat": 45.00606,
+          "lon": -73.3488,
+          "altitude_m": 36.0,
+          "label_hint": "FORT BLUNDER (1816)"
+        },
+        {
+          "name": "Canada Label",
+          "lat": 45.0175,
+          "lon": -73.3488,
+          "altitude_m": 34.0,
+          "label_hint": "CANADA (QUEBEC) + Flag"
+        },
+        {
+          "name": "USA Label",
+          "lat": 44.992,
+          "lon": -73.3488,
+          "altitude_m": 34.0,
+          "label_hint": "UNITED STATES (NEW YORK) + Flag"
+        }
+      ],
+      "archival_queries": [
+        "Fort Montgomery Rouses Point NY"
+      ],
+      "resolve_notes": {
+        "callout_text": ["BUILT IN THE WRONG COUNTRY", "ROUSES POINT, NY"],
+        "flags": ["US", "CA"],
+        "effects": ["Pulsing cyan target ring on Fort Montgomery Track Point", "Bold hook card on frame 1"],
+        "transitions": "Direct frame-1 cold open",
+        "sfx_cues": ["Deep satellite plunge whoosh (-12 dB)", "Crisp impact hit on 'Canadian side' (-14 dB)"],
+        "archival_placement": "Keep full map unobstructed during hook plunge"
+      }
+    },
+    {
+      "id": "parallel_mismatch",
+      "name": "True 45th Parallel vs. Real Border Reveal",
+      "duration_sec": 9.0,
+      "vo_lines": [
+        "Here at the northern tip of Lake Champlain, the border was supposed to run straight along the 45th parallel—until 1770s surveyors drifted three-quarters of a mile north."
+      ],
+      "camera_module": "top_down_reveal",
+      "camera_params": {
+        "lat": 45.0054,
+        "lon": -73.3495,
+        "target_elevation_m": 34.0,
+        "span_width_m": 2600.0,
+        "tilt": 4.0,
+        "heading": 0.0,
+        "easing": "ease_in_out"
+      },
+      "mood": "clean_cartographic",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "true_45th_parallel",
+        "us_canada_border_real",
+        "blunder_gap_zone",
+        "offset_distance_callout",
+        "fort_montgomery_footprint"
+      ],
+      "clean_plate_reveal": true,
+      "track_points": [
+        {
+          "name": "True 45th Parallel",
+          "lat": 45.0,
+          "lon": -73.345,
+          "altitude_m": 34.0,
+          "label_hint": "TRUE 45.0000° N (INTENDED BORDER)"
+        },
+        {
+          "name": "Offset Distance",
+          "lat": 45.0053,
+          "lon": -73.356,
+          "altitude_m": 34.0,
+          "label_hint": "~0.75 MILES OFF (1.2 KM)"
+        },
+        {
+          "name": "Fort Montgomery",
+          "lat": 45.00606,
+          "lon": -73.3488,
+          "altitude_m": 36.0,
+          "label_hint": "ISLAND POINT FORT SITE"
+        }
+      ],
+      "archival_queries": [
+        "Lake Champlain historical map 1814",
+        "45th parallel border monument Quebec New York"
+      ],
+      "resolve_notes": {
+        "callout_text": ["TRUE 45° N PARALLEL", "1771–1773 COLLINS–VALENTINE ERROR", "+0.75 MILES NORTH"],
+        "flags": ["US", "CA"],
+        "effects": ["Clean-plate fade: V2 clean_plate -> V3 KML overlay 0% to 100% over 14 frames on '45th parallel'"],
+        "transitions": "Clean hard cut from orbital plunge",
+        "sfx_cues": ["Chalk/pen line-draw SFX on parallel reveal (-14 dB)", "Soft ruler tick on 'three-quarters of a mile'"],
+        "archival_placement": "Brief translucent historical map corner card at 0:09-0:12"
+      }
+    },
+    {
+      "id": "border_trace_blunder",
+      "name": "Oblique Glide Along the Shifted Border",
+      "duration_sec": 8.5,
+      "vo_lines": [
+        "Trusting those crooked stone markers, U.S. engineers raised thirty-foot walls right on the water—until an 1818 resurvey proved their fort stood on British soil."
+      ],
+      "camera_module": "border_trace",
+      "camera_params": {
+        "kml_layer_id": "us_canada_border_real",
+        "target_elevation_m": 34.0,
+        "start_altitude_m": 1500.0,
+        "end_altitude_m": 950.0,
+        "tilt": 46.0,
+        "look_ahead_m": 600.0,
+        "camera_back_offset_m": 850.0,
+        "lateral_offset_m": 550.0,
+        "easing": "ease_in_out"
+      },
+      "mood": "dramatic_overcast",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "us_canada_border_real",
+        "true_45th_parallel",
+        "fort_montgomery_footprint"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Fort Montgomery",
+          "lat": 45.00606,
+          "lon": -73.3488,
+          "altitude_m": 36.0,
+          "label_hint": "30-FT WALLS — NORTH OF 45° N!"
+        },
+        {
+          "name": "Border Crossing Point",
+          "lat": 45.01062,
+          "lon": -73.3488,
+          "altitude_m": 34.0,
+          "label_hint": "1773 COLLINS-VALENTINE MARKERS"
+        }
+      ],
+      "archival_queries": [
+        "James Monroe portrait Gilbert Stuart",
+        "Fort Montgomery Rouses Point historic"
+      ],
+      "resolve_notes": {
+        "callout_text": ["1818 RESURVEY", "BRITISH TERRITORY"],
+        "flags": ["UK/British Canada historical ensign", "US"],
+        "effects": ["Yellow Fusion highlighter bar over '1818 RESURVEY' archival clipping"],
+        "transitions": "Hard cut on 'Trusting'",
+        "sfx_cues": ["Low documentary tension boom on 'British soil' (-13 dB)", "Paper slide SFX on archival cutout"],
+        "archival_placement": "2.5D floating vintage engraving / Monroe card on upper-left quadrant (V3) for 2.5s"
+      }
+    },
+    {
+      "id": "fort_ruins_orbit",
+      "name": "Golden-Hour Orbit Around Fort Montgomery Ruins",
+      "duration_sec": 8.5,
+      "vo_lines": [
+        "Embarrassed, the Army walked away from 'Fort Blunder,' leaving locals to scavenge its stones for homes while Britain technically owned it."
+      ],
+      "camera_module": "orbit_poi",
+      "camera_params": {
+        "lat": 45.00606,
+        "lon": -73.3488,
+        "target_elevation_m": 34.0,
+        "altitude_m": 360.0,
+        "tilt": 50.0,
+        "start_azimuth_deg": 150.0,
+        "sweep_deg": 68.0,
+        "easing": "ease_in_out"
+      },
+      "mood": "golden_hour",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "fort_montgomery_footprint",
+        "fort_focus_ring"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Fort Montgomery",
+          "lat": 45.00606,
+          "lon": -73.3488,
+          "altitude_m": 40.0,
+          "label_hint": "NICKNAMED 'FORT BLUNDER' (1818–1842)"
+        }
+      ],
+      "archival_queries": [
+        "Fort Montgomery Rouses Point NY ruins",
+        "Fort Montgomery Lake Champlain"
+      ],
+      "resolve_notes": {
+        "callout_text": ["'FORT BLUNDER'", "ABANDONED FOR 24 YEARS"],
+        "flags": [],
+        "effects": ["Subtle film grain + archival Polaroid cutout sliding in from left with 2.5D DVE zoom"],
+        "transitions": "Hard cut on 'Embarrassed'",
+        "sfx_cues": ["Stone/shutter click (-15 dB)", "Subtle ambient swell"],
+        "archival_placement": "Show Wikimedia Fort Montgomery masonry ruins photo as framed 2.5D card for 3s"
+      }
+    },
+    {
+      "id": "treaty_fix_tilt",
+      "name": "Low-Altitude Tilt Up Across the 1842 Border Fix",
+      "duration_sec": 10.5,
+      "vo_lines": [
+        "Then in 1842, the Webster–Ashburton Treaty permanently bent the border north along the flawed line—letting America keep the point and build a second giant fortress: Fort Montgomery."
+      ],
+      "camera_module": "low_altitude_tilt",
+      "camera_params": {
+        "lat": 45.00606,
+        "lon": -73.3488,
+        "target_elevation_m": 34.0,
+        "start_altitude_m": 220.0,
+        "end_altitude_m": 580.0,
+        "start_tilt": 36.0,
+        "end_tilt": 68.0,
+        "approach_azimuth_deg": 195.0,
+        "sweep_deg": -24.0,
+        "easing": "ease_in_out"
+      },
+      "mood": "golden_hour",
+      "transition_in": "smooth",
+      "active_kml_layers": [
+        "us_canada_border_real",
+        "true_45th_parallel",
+        "blunder_gap_zone",
+        "fort_montgomery_footprint"
+      ],
+      "clean_plate_reveal": true,
+      "track_points": [
+        {
+          "name": "Fort Montgomery",
+          "lat": 45.00606,
+          "lon": -73.3488,
+          "altitude_m": 42.0,
+          "label_hint": "FORT MONTGOMERY (BUILT 1844–1871 · 125 CANNON)"
+        },
+        {
+          "name": "Webster-Ashburton Line",
+          "lat": 45.01062,
+          "lon": -73.3488,
+          "altitude_m": 34.0,
+          "label_hint": "1842 WEBSTER–ASHBURTON TREATY LINE"
+        }
+      ],
+      "archival_queries": [
+        "Webster-Ashburton Treaty",
+        "Daniel Webster portrait"
+      ],
+      "resolve_notes": {
+        "callout_text": ["1842 WEBSTER–ASHBURTON TREATY", "125-CANNON FORTRESS (1844)"],
+        "flags": ["US", "UK"],
+        "effects": ["Clean-plate fade revealing glowing red 1842 treaty line right above the fort", "Yellow highlighter swipe over Webster-Ashburton treaty scan"],
+        "transitions": "Smooth glide from Scene 4 orbit",
+        "sfx_cues": ["Quill/wax-stamp thump on '1842' (-14 dB)", "Rising tension chord on 'Fort Montgomery'"],
+        "archival_placement": "Brief treaty document card top-center with yellow Multiply highlighter bar"
+      }
+    },
+    {
+      "id": "modern_ruins_pullback",
+      "name": "Twilight Pullback Over Rouses Point Bridge & Bent Border",
+      "duration_sec": 9.5,
+      "vo_lines": [
+        "Half-demolished to build the bridge beside it in 1937, its ruins still guard that crooked bend in Lake Champlain today—all because..."
+      ],
+      "camera_module": "pullback_reveal",
+      "camera_params": {
+        "lat": 45.004,
+        "lon": -73.348,
+        "target_elevation_m": 34.0,
+        "start_altitude_m": 520.0,
+        "end_altitude_m": 6200.0,
+        "start_tilt": 52.0,
+        "end_tilt": 16.0,
+        "start_heading": 12.0,
+        "end_heading": 0.0,
+        "easing": "ease_in_out"
+      },
+      "mood": "twilight_mystery",
+      "transition_in": "smooth",
+      "active_kml_layers": [
+        "us_canada_border_real",
+        "true_45th_parallel",
+        "fort_montgomery_footprint"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Rouses Point Bridge",
+          "lat": 44.9968,
+          "lon": -73.3455,
+          "altitude_m": 45.0,
+          "label_hint": "ROUSES POINT BRIDGE (1937 STONE FILL)"
+        },
+        {
+          "name": "Fort Montgomery",
+          "lat": 45.00606,
+          "lon": -73.3488,
+          "altitude_m": 36.0,
+          "label_hint": "RUINS STILL STANDING TODAY"
+        }
+      ],
+      "archival_queries": [
+        "Rouses Point Bridge Lake Champlain"
+      ],
+      "resolve_notes": {
+        "callout_text": ["1937: CRUSHED FOR BRIDGE FILL", "STILL BENT TODAY"],
+        "flags": [],
+        "effects": ["Maintain full vocal energy into final word 'because...' with 0.1s micro-cut directly back to Scene 1 frame 0 for >100% loop APV"],
+        "transitions": "Seamless audio-visual loop back to Scene 1 ('In 1816, America built...')",
+        "sfx_cues": ["Reverse riser whoosh bridging cleanly into Scene 1 dive whoosh (-14 dB)"],
+        "archival_placement": "Keep wide map clean so viewer absorbs the bent border + bridge + ruins together"
+      }
+    }
+  ]
+}

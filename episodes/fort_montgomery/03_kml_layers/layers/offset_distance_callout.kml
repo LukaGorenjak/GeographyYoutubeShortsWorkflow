@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>0.75-Mile Offset Measurement Line</name>
+    <Style id="offset_distance_callout_outer">
+      <LineStyle>
+        <color>cc1b100b</color>
+        <width>7.68</width>
+      </LineStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="offset_distance_callout_inner">
+      <LineStyle>
+        <color>f2ffffff</color>
+        <width>3.20</width>
+      </LineStyle>
+      <PolyStyle>
+        <fill>0</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>0.75-Mile Offset Measurement Line</name>
+      <description>Clean north-south measurement line spanning from the true 45.0000 N parallel to the real US-Canada border beside Fort Montgomery.</description>
+      <Placemark>
+        <name>offset_distance_callout_casing_1</name>
+        <styleUrl>#offset_distance_callout_outer</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3560000,45.0000000,0.0 -73.3560000,45.0015071,0.0 -73.3560000,45.0030143,0.0 -73.3560000,45.0045214,0.0 -73.3560000,45.0060286,0.0 -73.3560000,45.0075357,0.0 -73.3560000,45.0090429,0.0 -73.3560000,45.0105500,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>offset_distance_callout_casing_2</name>
+        <styleUrl>#offset_distance_callout_outer</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3570175,45.0000000,0.0 -73.3549825,45.0000000,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>offset_distance_callout_casing_3</name>
+        <styleUrl>#offset_distance_callout_outer</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3570177,45.0105500,0.0 -73.3549823,45.0105500,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>offset_distance_callout_line_1</name>
+        <styleUrl>#offset_distance_callout_inner</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3560000,45.0000000,0.0 -73.3560000,45.0015071,0.0 -73.3560000,45.0030143,0.0 -73.3560000,45.0045214,0.0 -73.3560000,45.0060286,0.0 -73.3560000,45.0075357,0.0 -73.3560000,45.0090429,0.0 -73.3560000,45.0105500,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>offset_distance_callout_line_2</name>
+        <styleUrl>#offset_distance_callout_inner</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3570175,45.0000000,0.0 -73.3549825,45.0000000,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>offset_distance_callout_line_3</name>
+        <styleUrl>#offset_distance_callout_inner</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>-73.3570177,45.0105500,0.0 -73.3549823,45.0105500,0.0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
