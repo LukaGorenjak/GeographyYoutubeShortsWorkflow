@@ -24,12 +24,12 @@
 - **Voiceover (`A1`):** In this European town, your living room can sit in Belgium while your kitchen sits in the Netherlands.
 - **Camera Module & Mood:** `fly_to` · `crisp_documentary` (Total `.esp` frames: `195` incl. `15f` head/tail handles; active beat frames `15–180`)
 - **Earth Studio Project:** `02_earth_studio_esp/01_hook_benelux_dive.esp` *(or drag-and-drop `02_earth_studio_esp/01_hook_benelux_dive.esb`)*
-- **Active KML Layers:** `belgium_whole_border`, `netherlands_whole_border`, `baarle_hertog_enclaves`, `baarle_nassau_counter_enclaves` (combined: `03_kml_layers/scenes/01_hook_benelux_dive.kml`)
+- **Active KML Layers:** `belgium_whole_border`, `netherlands_whole_border`, `baarle_macro_ring` (combined: `03_kml_layers/scenes/01_hook_benelux_dive.kml`)
 - **3D Track Points (`V4` Fusion):** `Baarle Cluster` (51.44100, 4.93000) -> *BAARLE (BE + NL ENCLAVE MAZE)*; `Netherlands Label` (51.92000, 5.15000) -> *NETHERLANDS + Flag*; `Belgium Label` (50.85000, 4.65000) -> *BELGIUM + Flag*
 - **Matched Archival Media (`V3`):** `05_archival_media/Flag_Map_of_Baarle-Hertog_Baarle-Nassau.png` (CC BY-SA 4.0), `05_archival_media/Baarle_flags_111732.jpg` (CC BY-SA 4.0)
 - **On-Screen Callouts:** `LIVING ROOM: BELGIUM`, `KITCHEN: NETHERLANDS`
 - **Country Flags / Icons:** BE, NL
-- **Fusion / Resolve Effects:** Bold hook text card on frame 1, Pulse Belgium/NL country labels during dive
+- **Fusion / Resolve Effects:** Bold hook text card on frame 1, Pulse Belgium/NL country labels during dive, If rendering master.esb instead of modular 01..06.esb, uncheck or keyframe baarle_hertog_enclaves & baarle_nassau_counter_enclaves to 0% opacity in GES Overlays panel during Scene 1
 - **Archival Framing:** Keep map 100% unobstructed during the Benelux plunge
 - **Transition:** Direct frame-1 cold open
 - **SFX Cues (`A2`/`A3`):** Sharp satellite dive whoosh (-12 dB), Crisp tick on 'Netherlands' (-14 dB)

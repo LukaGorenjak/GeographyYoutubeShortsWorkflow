@@ -213,18 +213,72 @@ def _make_keyframe_list(
     use_bezier: bool,
     easing: str,
 ) -> list[dict[str, Any]]:
-    t_in, t_out = ges_transition_handles(easing)  # type: ignore[arg-type]
+    if not times or not values:
+        return []
+
+    n = len(times)
+    # Collapse completely flat tracks (e.g. static roll=0 or fov=45) to a single keyframe
+    if n == 1 or all(abs(v - values[0]) <= 1e-9 for v in values):
+        return [{"time": round(times[0], 8), "value": values[0]}]
+
+    # Prune redundant plateau duplicates while keeping step jumps and motion boundaries
+    kept_indices: list[int] = [0]
+    for idx in range(1, n - 1):
+        v_curr = values[idx]
+        v_prev = values[kept_indices[-1]]
+        v_next = values[idx + 1]
+        is_jump_out = step_flags[idx] and abs(v_next - v_curr) > 1e-9
+        is_jump_in = step_flags[idx - 1] and abs(v_curr - values[idx - 1]) > 1e-9
+        if is_jump_out or is_jump_in:
+            kept_indices.append(idx)
+            continue
+        if abs(v_curr - v_prev) <= 1e-9 and abs(v_next - v_curr) <= 1e-9:
+            continue
+        kept_indices.append(idx)
+
+    last_idx = n - 1
+    if (
+        abs(values[last_idx] - values[kept_indices[-1]]) > 1e-9
+        or (step_flags[last_idx - 1] and abs(values[last_idx] - values[last_idx - 1]) > 1e-9)
+    ):
+        kept_indices.append(last_idx)
+
     kfs: list[dict[str, Any]] = []
-    for idx, (tm, val, is_step) in enumerate(zip(times, values, step_flags)):
+    num_kept = len(kept_indices)
+    for k_pos, orig_idx in enumerate(kept_indices):
+        tm = times[orig_idx]
+        val = values[orig_idx]
+        is_step_out = (
+            k_pos < num_kept - 1
+            and step_flags[orig_idx]
+            and abs(values[kept_indices[k_pos + 1]] - val) > 1e-9
+        )
         kf: dict[str, Any] = {"time": round(tm, 8), "value": val}
-        if is_step:
+        if is_step_out:
             kf["transitionOut"] = step_transition()
             kf["transitionLinked"] = False
-        elif use_bezier and len(times) >= 2:
-            if idx > 0:
+        elif use_bezier and num_kept >= 2:
+            prev_orig = kept_indices[k_pos - 1] if k_pos > 0 else orig_idx
+            next_orig = kept_indices[k_pos + 1] if k_pos < num_kept - 1 else orig_idx
+            prev_stepped = k_pos > 0 and step_flags[prev_orig]
+            has_in = (
+                k_pos > 0
+                and not prev_stepped
+                and abs(val - values[prev_orig]) > 1e-9
+            )
+            has_out = (
+                k_pos < num_kept - 1
+                and abs(values[next_orig] - val) > 1e-9
+            )
+            dt_in = (tm - times[prev_orig]) if has_in else 1.0
+            dt_out = (times[next_orig] - tm) if has_out else 1.0
+            t_in, t_out = ges_transition_handles(easing, dt_in=dt_in, dt_out=dt_out)  # type: ignore[arg-type]
+            if has_in:
                 kf["transitionIn"] = dict(t_in)
-            if idx < len(times) - 1:
+            if has_out:
                 kf["transitionOut"] = dict(t_out)
+            if has_in != has_out:
+                kf["transitionLinked"] = False
         kfs.append(kf)
     return kfs
 
@@ -249,6 +303,9 @@ def build_esp_document(
     if not keyframes:
         raise ValueError(f"Cannot build .esp '{project_name}' with zero keyframes")
 
+    from geo_shorts.esp.easing import insert_heading_wrap_seams
+
+    keyframes = insert_heading_wrap_seams(keyframes, CameraKeyframe)
     denom = float(max(1, duration_frames))
     times = [kf.frame / denom for kf in keyframes]
     step_flags = [kf.use_step_out for kf in keyframes]

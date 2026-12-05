@@ -2,19 +2,10 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>Zeeman Split Store Footprint (Stationsstraat 1A)</name>
-    <Style id="zeeman_store_footprint_outer">
-      <LineStyle>
-        <color>cc1b100b</color>
-        <width>10.08</width>
-      </LineStyle>
-      <LabelStyle>
-        <scale>0</scale>
-      </LabelStyle>
-    </Style>
     <Style id="zeeman_store_footprint_inner">
       <LineStyle>
         <color>ff0ad6ff</color>
-        <width>4.20</width>
+        <width>2.00</width>
       </LineStyle>
       <PolyStyle>
         <color>2e0ad6ff</color>
@@ -28,16 +19,6 @@
     <Folder>
       <name>Zeeman Split Store Footprint (Stationsstraat 1A)</name>
       <description>Exact OSM retail building footprint (way 468657822) straddling the Belgian H1 border where half the shop closed during 2020 lockdowns.</description>
-      <Placemark>
-        <name>zeeman_store_footprint_casing_1</name>
-        <styleUrl>#zeeman_store_footprint_outer</styleUrl>
-        <LineString>
-          <tessellate>1</tessellate>
-          <extrude>0</extrude>
-          <altitudeMode>clampToGround</altitudeMode>
-          <coordinates>4.9276421,51.4436629,0.0 4.9276629,51.4435244,0.0 4.9276795,51.4434136,0.0 4.9277798,51.4434203,0.0 4.9277690,51.4435074,0.0 4.9277765,51.4435102,0.0 4.9277699,51.4435501,0.0 4.9277393,51.4435786,0.0 4.9277862,51.4436348,0.0 4.9277351,51.4436510,0.0 4.9277297,51.4436507,0.0 4.9277295,51.4436527,0.0 4.9276533,51.4436771,0.0 4.9276421,51.4436629,0.0</coordinates>
-        </LineString>
-      </Placemark>
       <Placemark>
         <name>zeeman_store_footprint_poly_1</name>
         <styleUrl>#zeeman_store_footprint_inner</styleUrl>

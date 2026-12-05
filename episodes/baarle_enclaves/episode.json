@@ -69,12 +69,9 @@
       },
       "style": {
         "line_color": "#FF3B30",
-        "line_opacity": 0.96,
-        "line_width": 4.5,
-        "glow_enabled": true,
-        "glow_color": "#0B101B",
-        "glow_opacity": 0.55,
-        "glow_width_multiplier": 1.8
+        "line_opacity": 0.92,
+        "line_width": 1.8,
+        "glow_enabled": false
       }
     },
     "netherlands_whole_border": {
@@ -97,12 +94,9 @@
       },
       "style": {
         "line_color": "#2979FF",
-        "line_opacity": 0.96,
-        "line_width": 4.5,
-        "glow_enabled": true,
-        "glow_color": "#091422",
-        "glow_opacity": 0.45,
-        "glow_width_multiplier": 1.7
+        "line_opacity": 0.92,
+        "line_width": 1.8,
+        "glow_enabled": false
       }
     },
     "baarle_hertog_enclaves": {
@@ -114,6 +108,7 @@
         "osm_id": 53137,
         "osm_type": "relation",
         "max_polygon_area_deg2": 0.0003,
+        "simplify_tolerance_m": 2.0,
         "fallback_geometry_type": "polygon",
         "fallback_coords": [
           [51.43612, 4.93997], [51.43945, 4.93988], [51.43932, 4.93879], [51.43799, 4.93904],
@@ -132,12 +127,9 @@
       },
       "style": {
         "line_color": "#FF3B30",
-        "line_opacity": 1.0,
-        "line_width": 3.8,
-        "glow_enabled": true,
-        "glow_color": "#0B101B",
-        "glow_opacity": 0.78,
-        "glow_width_multiplier": 2.4,
+        "line_opacity": 0.96,
+        "line_width": 1.5,
+        "glow_enabled": false,
         "fill_color": "#FF3B30",
         "fill_opacity": 0.16
       }
@@ -151,6 +143,7 @@
         "osm_id": 47798,
         "osm_type": "relation",
         "max_polygon_area_deg2": 0.0003,
+        "simplify_tolerance_m": 2.0,
         "fallback_geometry_type": "polygon",
         "fallback_coords": [
           [51.43925, 4.9215], [51.43878, 4.92233], [51.43768, 4.92232], [51.43765, 4.9237],
@@ -160,12 +153,9 @@
       },
       "style": {
         "line_color": "#2979FF",
-        "line_opacity": 1.0,
-        "line_width": 3.8,
-        "glow_enabled": true,
-        "glow_color": "#091422",
-        "glow_opacity": 0.78,
-        "glow_width_multiplier": 2.4,
+        "line_opacity": 0.96,
+        "line_width": 1.5,
+        "glow_enabled": false,
         "fill_color": "#2979FF",
         "fill_opacity": 0.18
       }
@@ -188,11 +178,8 @@
       "style": {
         "line_color": "#00E5FF",
         "line_opacity": 1.0,
-        "line_width": 4.2,
-        "glow_enabled": true,
-        "glow_color": "#0B101B",
-        "glow_opacity": 0.8,
-        "glow_width_multiplier": 2.4,
+        "line_width": 2.0,
+        "glow_enabled": false,
         "fill_color": "#00E5FF",
         "fill_opacity": 0.18
       }
@@ -216,13 +203,28 @@
       "style": {
         "line_color": "#FFD60A",
         "line_opacity": 1.0,
-        "line_width": 4.2,
-        "glow_enabled": true,
-        "glow_color": "#0B101B",
-        "glow_opacity": 0.8,
-        "glow_width_multiplier": 2.4,
+        "line_width": 2.0,
+        "glow_enabled": false,
         "fill_color": "#FFD60A",
         "fill_opacity": 0.18
+      }
+    },
+    "baarle_macro_ring": {
+      "name": "Baarle Town Focus Ring (Macro Dive)",
+      "description": "Clean single-stroke locator ring around Baarle town center for the Scene 1 high-altitude Benelux dive before revealing the 30 enclaves in Scene 2.",
+      "source": "procedural",
+      "procedural": {
+        "kind": "focus_ring",
+        "lat": 51.441,
+        "lon": 4.93,
+        "radius_m": 1350.0,
+        "rings": 1
+      },
+      "style": {
+        "line_color": "#FFD60A",
+        "line_opacity": 0.95,
+        "line_width": 1.6,
+        "glow_enabled": false
       }
     }
   },
@@ -255,8 +257,7 @@
       "active_kml_layers": [
         "belgium_whole_border",
         "netherlands_whole_border",
-        "baarle_hertog_enclaves",
-        "baarle_nassau_counter_enclaves"
+        "baarle_macro_ring"
       ],
       "clean_plate_reveal": false,
       "track_points": [
@@ -288,7 +289,7 @@
       "resolve_notes": {
         "callout_text": ["LIVING ROOM: BELGIUM", "KITCHEN: NETHERLANDS"],
         "flags": ["BE", "NL"],
-        "effects": ["Bold hook text card on frame 1", "Pulse Belgium/NL country labels during dive"],
+        "effects": ["Bold hook text card on frame 1", "Pulse Belgium/NL country labels during dive", "If rendering master.esb instead of modular 01..06.esb, uncheck or keyframe baarle_hertog_enclaves & baarle_nassau_counter_enclaves to 0% opacity in GES Overlays panel during Scene 1"],
         "transitions": "Direct frame-1 cold open",
         "sfx_cues": ["Sharp satellite dive whoosh (-12 dB)", "Crisp tick on 'Netherlands' (-14 dB)"],
         "archival_placement": "Keep map 100% unobstructed during the Benelux plunge"
@@ -424,7 +425,7 @@
         "target_elevation_m": 25.0,
         "altitude_m": 155.0,
         "tilt": 48.0,
-        "start_azimuth_deg": 165.0,
+        "start_azimuth_deg": 215.0,
         "sweep_deg": 65.0,
         "easing": "ease_in_out"
       },
@@ -534,7 +535,7 @@
         "easing": "ease_in_out"
       },
       "mood": "twilight_mystery",
-      "transition_in": "smooth",
+      "transition_in": "cut",
       "active_kml_layers": [
         "baarle_hertog_enclaves",
         "baarle_nassau_counter_enclaves"

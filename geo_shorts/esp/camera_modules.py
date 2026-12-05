@@ -145,7 +145,13 @@ def compile_camera_track(
     beat_frames = max(1, int(round(scene.duration_sec * fps)))
     total_frames = beat_frames + 2 * handle_frames
     step = p.keyframe_step_frames
-    frames = _sample_frame_grid(total_frames, handle_frames, step)
+    adaptive_sparse = step is None
+    if adaptive_sparse:
+        frames = sorted(
+            {0, total_frames} | set(range(handle_frames, handle_frames + beat_frames + 1))
+        )
+    else:
+        frames = _sample_frame_grid(total_frames, handle_frames, step)
 
     mod = scene.camera_module
     keyframes: list[CameraKeyframe] = []
@@ -328,11 +334,15 @@ def compile_camera_track(
             keyframes.append(CameraKeyframe(f, cam_lat, cam_lon, cam_alt, cam_hdg, cam_tilt, p.roll, fov))
 
     elif mod == "border_trace":
+        from geo_shorts.esp.easing import chaikin_smooth_polyline
+
         path_coords: list[tuple[float, float]] = []
         if p.kml_layer_id and resolved_polylines and p.kml_layer_id in resolved_polylines:
             path_coords = list(resolved_polylines[p.kml_layer_id])
         elif p.waypoints:
             path_coords = list(p.waypoints)
+        if len(path_coords) >= 3:
+            path_coords = chaikin_smooth_polyline(path_coords, passes=2)
         if len(path_coords) < 2:
             raise ValueError(f"Scene '{scene.id}' (border_trace) has fewer than 2 resolved path coordinates")
         if p.reverse_path:
@@ -407,6 +417,20 @@ def compile_camera_track(
     else:
         raise ValueError(f"Unsupported camera_module: {mod!r}")
 
+    if adaptive_sparse:
+        from geo_shorts.esp.easing import select_sparse_keyframes
+
+        keyframes = select_sparse_keyframes(
+            keyframes,
+            handle_frames=handle_frames,
+            tol_px=32.0,
+            viewport_height_px=height,
+        )
+
+    from geo_shorts.esp.easing import insert_heading_wrap_seams
+
+    keyframes = insert_heading_wrap_seams(keyframes, CameraKeyframe)
+
     return CameraTrack(
         scene_id=scene.id,
         scene_name=scene.name,
@@ -415,7 +439,10 @@ def compile_camera_track(
         handle_frames=handle_frames,
         total_frames=total_frames,
         keyframes=keyframes,
-        use_bezier_tangents=(len(keyframes) <= 6),
+        use_bezier_tangents=(
+            (len(keyframes) == 2 and p.easing != "linear")
+            or (step is not None and len(keyframes) <= 6)
+        ),
         easing=p.easing,
         target_lat=target_lat,
         target_lon=target_lon,

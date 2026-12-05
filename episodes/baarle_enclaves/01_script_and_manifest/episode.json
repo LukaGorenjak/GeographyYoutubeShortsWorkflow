@@ -138,12 +138,12 @@
       "procedural": null,
       "style": {
         "line_color": "#FF3B30",
-        "line_opacity": 0.96,
-        "line_width": 4.5,
-        "glow_enabled": true,
+        "line_opacity": 0.92,
+        "line_width": 1.8,
+        "glow_enabled": false,
         "glow_color": "#0B101B",
-        "glow_opacity": 0.55,
-        "glow_width_multiplier": 1.8,
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
         "fill_color": null,
         "fill_opacity": 0.25,
         "altitude_m": 0.0,
@@ -258,12 +258,12 @@
       "procedural": null,
       "style": {
         "line_color": "#2979FF",
-        "line_opacity": 0.96,
-        "line_width": 4.5,
-        "glow_enabled": true,
-        "glow_color": "#091422",
-        "glow_opacity": 0.45,
-        "glow_width_multiplier": 1.7,
+        "line_opacity": 0.92,
+        "line_width": 1.8,
+        "glow_enabled": false,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
         "fill_color": null,
         "fill_opacity": 0.25,
         "altitude_m": 0.0,
@@ -288,7 +288,7 @@
         "refine_bbox": null,
         "refine_osm_id": null,
         "refine_osm_type": null,
-        "simplify_tolerance_m": 0.0,
+        "simplify_tolerance_m": 2.0,
         "smooth_iterations": 0,
         "fallback_geometry_type": "polygon",
         "fallback_coords": [
@@ -478,12 +478,12 @@
       "procedural": null,
       "style": {
         "line_color": "#FF3B30",
-        "line_opacity": 1.0,
-        "line_width": 3.8,
-        "glow_enabled": true,
+        "line_opacity": 0.96,
+        "line_width": 1.5,
+        "glow_enabled": false,
         "glow_color": "#0B101B",
-        "glow_opacity": 0.78,
-        "glow_width_multiplier": 2.4,
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
         "fill_color": "#FF3B30",
         "fill_opacity": 0.16,
         "altitude_m": 0.0,
@@ -508,7 +508,7 @@
         "refine_bbox": null,
         "refine_osm_id": null,
         "refine_osm_type": null,
-        "simplify_tolerance_m": 0.0,
+        "simplify_tolerance_m": 2.0,
         "smooth_iterations": 0,
         "fallback_geometry_type": "polygon",
         "fallback_coords": [
@@ -562,12 +562,12 @@
       "procedural": null,
       "style": {
         "line_color": "#2979FF",
-        "line_opacity": 1.0,
-        "line_width": 3.8,
-        "glow_enabled": true,
-        "glow_color": "#091422",
-        "glow_opacity": 0.78,
-        "glow_width_multiplier": 2.4,
+        "line_opacity": 0.96,
+        "line_width": 1.5,
+        "glow_enabled": false,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
         "fill_color": "#2979FF",
         "fill_opacity": 0.18,
         "altitude_m": 0.0,
@@ -632,11 +632,11 @@
       "style": {
         "line_color": "#00E5FF",
         "line_opacity": 1.0,
-        "line_width": 4.2,
-        "glow_enabled": true,
+        "line_width": 2.0,
+        "glow_enabled": false,
         "glow_color": "#0B101B",
-        "glow_opacity": 0.8,
-        "glow_width_multiplier": 2.4,
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
         "fill_color": "#00E5FF",
         "fill_opacity": 0.18,
         "altitude_m": 0.0,
@@ -709,13 +709,52 @@
       "style": {
         "line_color": "#FFD60A",
         "line_opacity": 1.0,
-        "line_width": 4.2,
-        "glow_enabled": true,
+        "line_width": 2.0,
+        "glow_enabled": false,
         "glow_color": "#0B101B",
-        "glow_opacity": 0.8,
-        "glow_width_multiplier": 2.4,
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
         "fill_color": "#FFD60A",
         "fill_opacity": 0.18,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    },
+    "baarle_macro_ring": {
+      "name": "Baarle Town Focus Ring (Macro Dive)",
+      "description": "Clean single-stroke locator ring around Baarle town center for the Scene 1 high-altitude Benelux dive before revealing the 30 enclaves in Scene 2.",
+      "source": "procedural",
+      "osm": null,
+      "procedural": {
+        "kind": "focus_ring",
+        "lat": 51.441,
+        "lon": 4.93,
+        "lat_min": null,
+        "lat_max": null,
+        "lon_min": null,
+        "lon_max": null,
+        "radius_m": 1350.0,
+        "rings": 1,
+        "ring_step_ratio": 1.45,
+        "coords": [],
+        "top_layer_id": null,
+        "bottom_layer_id": null,
+        "top_coords": [],
+        "bottom_coords": [],
+        "tick_length_m": 120.0,
+        "sample_points": 64,
+        "smooth_iterations": 0
+      },
+      "style": {
+        "line_color": "#FFD60A",
+        "line_opacity": 0.95,
+        "line_width": 1.6,
+        "glow_enabled": false,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.65,
+        "glow_width_multiplier": 2.6,
+        "fill_color": null,
+        "fill_opacity": 0.25,
         "altitude_m": 0.0,
         "extrude": false
       }
@@ -768,15 +807,14 @@
         "zoom_factor": 1.0,
         "easing": "ease_in_out",
         "safe_zone_bias_y": null,
-        "keyframe_step_frames": 3
+        "keyframe_step_frames": null
       },
       "mood": "crisp_documentary",
       "transition_in": "cut",
       "active_kml_layers": [
         "belgium_whole_border",
         "netherlands_whole_border",
-        "baarle_hertog_enclaves",
-        "baarle_nassau_counter_enclaves"
+        "baarle_macro_ring"
       ],
       "clean_plate_reveal": false,
       "track_points": [
@@ -816,7 +854,8 @@
         ],
         "effects": [
           "Bold hook text card on frame 1",
-          "Pulse Belgium/NL country labels during dive"
+          "Pulse Belgium/NL country labels during dive",
+          "If rendering master.esb instead of modular 01..06.esb, uncheck or keyframe baarle_hertog_enclaves & baarle_nassau_counter_enclaves to 0% opacity in GES Overlays panel during Scene 1"
         ],
         "transitions": "Direct frame-1 cold open",
         "sfx_cues": [
@@ -872,7 +911,7 @@
         "zoom_factor": 1.0,
         "easing": "ease_in_out",
         "safe_zone_bias_y": null,
-        "keyframe_step_frames": 3
+        "keyframe_step_frames": null
       },
       "mood": "clean_cartographic",
       "transition_in": "cut",
@@ -999,7 +1038,7 @@
         "zoom_factor": 1.0,
         "easing": "ease_in_out",
         "safe_zone_bias_y": null,
-        "keyframe_step_frames": 3
+        "keyframe_step_frames": null
       },
       "mood": "golden_hour",
       "transition_in": "cut",
@@ -1074,7 +1113,7 @@
         "roll": 0.0,
         "fov": null,
         "radius_m": null,
-        "start_azimuth_deg": 165.0,
+        "start_azimuth_deg": 215.0,
         "sweep_deg": 65.0,
         "start_distance_m": null,
         "end_distance_m": null,
@@ -1090,7 +1129,7 @@
         "zoom_factor": 1.0,
         "easing": "ease_in_out",
         "safe_zone_bias_y": null,
-        "keyframe_step_frames": 3
+        "keyframe_step_frames": null
       },
       "mood": "crisp_documentary",
       "transition_in": "cut",
@@ -1179,7 +1218,7 @@
         "zoom_factor": 1.0,
         "easing": "ease_in_out",
         "safe_zone_bias_y": null,
-        "keyframe_step_frames": 3
+        "keyframe_step_frames": null
       },
       "mood": "dramatic_overcast",
       "transition_in": "cut",
@@ -1275,10 +1314,10 @@
         "zoom_factor": 1.0,
         "easing": "ease_in_out",
         "safe_zone_bias_y": null,
-        "keyframe_step_frames": 3
+        "keyframe_step_frames": null
       },
       "mood": "twilight_mystery",
-      "transition_in": "smooth",
+      "transition_in": "cut",
       "active_kml_layers": [
         "baarle_hertog_enclaves",
         "baarle_nassau_counter_enclaves"

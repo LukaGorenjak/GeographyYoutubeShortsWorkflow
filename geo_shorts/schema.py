@@ -347,11 +347,14 @@ class CameraParams(BaseModel):
         le=0.25,
         description="Per-scene override for 9:16 upper-middle safe-zone shift",
     )
-    keyframe_step_frames: int = Field(
-        default=3,
+    keyframe_step_frames: int | None = Field(
+        default=None,
         ge=1,
         le=30,
-        description="Sampling interval (frames) for nonlinear curved paths (orbit, fly_to, border_trace)",
+        description=(
+            "Optional fixed sampling interval (frames) for curved paths; "
+            "None (default) selects adaptive sparse keyframes"
+        ),
     )
 
     @field_validator("waypoints")
