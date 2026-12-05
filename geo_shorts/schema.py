@@ -119,7 +119,13 @@ class OsmFetchSpec(BaseModel):
         default=0.0,
         ge=0.0,
         le=500.0,
-        description="Optional minimum polygon area (deg^2) when extracting country_border outlines",
+        description="Optional minimum polygon area (deg^2) when filtering MultiPolygons / country outlines",
+    )
+    max_polygon_area_deg2: float | None = Field(
+        default=None,
+        gt=0.0,
+        le=500.0,
+        description="Optional maximum polygon area (deg^2) to isolate small enclaves from larger mainland polygons",
     )
     refine_bbox: tuple[float, float, float, float] | None = Field(
         default=None,

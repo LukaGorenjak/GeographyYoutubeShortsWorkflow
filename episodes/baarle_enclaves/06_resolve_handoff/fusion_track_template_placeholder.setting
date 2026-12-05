@@ -1,0 +1,492 @@
+{
+	Tools = ordered() {
+		Track_Baarle_Cluster = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Baarle_Cluster_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 180, 100 } },
+		},
+		Track_Baarle_Cluster_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Baarle_Cluster_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Baarle_Cluster_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Baarle_Cluster_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Baarle_Cluster_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Netherlands_Label = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Netherlands_Label_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 400, 100 } },
+		},
+		Track_Netherlands_Label_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Netherlands_Label_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Netherlands_Label_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Netherlands_Label_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Netherlands_Label_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Belgium_Label = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Belgium_Label_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 620, 100 } },
+		},
+		Track_Belgium_Label_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Belgium_Label_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Belgium_Label_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Belgium_Label_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Belgium_Label_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Enclave_H1 = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Enclave_H1_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 840, 100 } },
+		},
+		Track_Enclave_H1_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Enclave_H1_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Enclave_H1_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Enclave_H1_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Enclave_H1_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Dutch_Counter_Enclave = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Dutch_Counter_Enclave_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1060, 100 } },
+		},
+		Track_Dutch_Counter_Enclave_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Dutch_Counter_Enclave_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Dutch_Counter_Enclave_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Dutch_Counter_Enclave_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Dutch_Counter_Enclave_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Molenstraat_Crossings = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Molenstraat_Crossings_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1280, 100 } },
+		},
+		Track_Molenstraat_Crossings_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Molenstraat_Crossings_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Molenstraat_Crossings_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Molenstraat_Crossings_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Molenstraat_Crossings_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Treaty_Marker_214_215 = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Treaty_Marker_214_215_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1500, 100 } },
+		},
+		Track_Treaty_Marker_214_215_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Treaty_Marker_214_215_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Treaty_Marker_214_215_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Treaty_Marker_214_215_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Treaty_Marker_214_215_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Loveren_2_19_Doorway = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Loveren_2_19_Doorway_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1720, 100 } },
+		},
+		Track_Loveren_2_19_Doorway_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Loveren_2_19_Doorway_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Loveren_2_19_Doorway_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Loveren_2_19_Doorway_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Loveren_2_19_Doorway_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Zeeman_NL_Entrance = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Zeeman_NL_Entrance_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 1940, 100 } },
+		},
+		Track_Zeeman_NL_Entrance_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Zeeman_NL_Entrance_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Zeeman_NL_Entrance_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Zeeman_NL_Entrance_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Zeeman_NL_Entrance_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Zeeman_BE_Interior = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Zeeman_BE_Interior_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 2160, 100 } },
+		},
+		Track_Zeeman_BE_Interior_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Zeeman_BE_Interior_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Zeeman_BE_Interior_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Zeeman_BE_Interior_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Zeeman_BE_Interior_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Baarle_Hertog_Town_Hall = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Baarle_Hertog_Town_Hall_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 2380, 100 } },
+		},
+		Track_Baarle_Hertog_Town_Hall_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Baarle_Hertog_Town_Hall_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Baarle_Hertog_Town_Hall_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Baarle_Hertog_Town_Hall_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Baarle_Hertog_Town_Hall_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Track_Baarle_Nassau_Town_Hall = Transform {
+			NameSet = true,
+			Inputs = {
+				Center = Input {
+					SourceOp = "Track_Baarle_Nassau_Town_Hall_XYPath",
+					Source = "Value",
+				},
+			},
+			ViewInfo = OperatorInfo { Pos = { 2600, 100 } },
+		},
+		Track_Baarle_Nassau_Town_Hall_XYPath = XYPath {
+			ShowKeyPoints = false,
+			DrawMode = "ModifyOnly",
+			Inputs = {
+				X = Input {
+					SourceOp = "Track_Baarle_Nassau_Town_Hall_X",
+					Source = "Value",
+				},
+				Y = Input {
+					SourceOp = "Track_Baarle_Nassau_Town_Hall_Y",
+					Source = "Value",
+				},
+			},
+		},
+		Track_Baarle_Nassau_Town_Hall_X = BezierSpline {
+			SplineColor = { Red = 255, Green = 64, Blue = 64 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.500000, Flags = { Linear = true } },
+				[30] = { 0.500000, Flags = { Linear = true } },
+			},
+		},
+		Track_Baarle_Nassau_Town_Hall_Y = BezierSpline {
+			SplineColor = { Red = 64, Green = 220, Blue = 120 },
+			NameSet = true,
+			KeyFrames = {
+				[0] = { 0.580000, Flags = { Linear = true } },
+				[30] = { 0.580000, Flags = { Linear = true } },
+			},
+		},
+		Underlay_baarle_enclaves_placeholder = Underlay {
+			NameSet = true,
+			ViewInfo = UnderlayInfo {
+				Pos = { 1390, 100 },
+				Size = { 2720, 150 },
+			},
+			Colors = { TileColor = { R = 0.14, G = 0.38, B = 0.62 }, },
+		},
+	},
+}

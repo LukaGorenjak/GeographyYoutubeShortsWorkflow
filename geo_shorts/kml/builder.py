@@ -80,7 +80,8 @@ def _append_layer_folder(
 
     # 1. Outer glow/casing pass rendered first so inner crisp line sits cleanly on top
     if style.glow_enabled:
-        stroke_paths = list(geom.lines) + list(geom.polygons)
+        hole_rings = [h for hlist in geom.polygon_holes for h in hlist]
+        stroke_paths = list(geom.lines) + list(geom.polygons) + hole_rings
         for idx, pts in enumerate(stroke_paths, start=1):
             pm = ET.SubElement(folder, "Placemark")
             ET.SubElement(pm, "name").text = f"{layer_id}_casing_{idx}"
@@ -102,7 +103,7 @@ def _append_layer_folder(
         ET.SubElement(ls, "altitudeMode").text = alt_mode
         ET.SubElement(ls, "coordinates").text = _format_coords(pts, style.altitude_m)
 
-    # 3. Shaded polygons
+    # 3. Shaded polygons (with optional interior holes for counter-enclaves)
     for idx, ring in enumerate(geom.polygons, start=1):
         closed_ring = list(ring)
         if closed_ring[0] != closed_ring[-1]:
@@ -117,6 +118,16 @@ def _append_layer_folder(
         outer_b = ET.SubElement(poly_el, "outerBoundaryIs")
         lr = ET.SubElement(outer_b, "LinearRing")
         ET.SubElement(lr, "coordinates").text = _format_coords(closed_ring, style.altitude_m)
+        holes = geom.polygon_holes[idx - 1] if idx - 1 < len(geom.polygon_holes) else []
+        for hole in holes:
+            if len(hole) < 3:
+                continue
+            h_ring = list(hole)
+            if h_ring[0] != h_ring[-1]:
+                h_ring.append(h_ring[0])
+            inner_b = ET.SubElement(poly_el, "innerBoundaryIs")
+            hlr = ET.SubElement(inner_b, "LinearRing")
+            ET.SubElement(hlr, "coordinates").text = _format_coords(h_ring, style.altitude_m)
 
 
 def _write_kml_document(doc_name: str, items: list[tuple[str, KmlLayerSpec, ResolvedGeometry]], out_path: Path) -> Path:

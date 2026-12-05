@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "slug": "baarle_enclaves",
+  "title": "The Town Split by 30 Invisible Borders",
+  "subtitle": "How a 1198 medieval land deal turned Baarle-Hertog and Baarle-Nassau into 30 Belgian and Dutch enclaves",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "handle_frames": 15,
+  "export_master_esp": true,
+  "export_esb_bundles": true,
+  "safe_zone_bias_y": 0.08,
+  "fact_dossier": {
+    "summary": "Baarle is a single cross-border town split between Baarle-Hertog (Belgium) and Baarle-Nassau (the Netherlands), containing 22 Belgian enclaves inside the Netherlands and 8 Dutch exclaves—7 of which sit inside Belgian enclaves as counter-enclaves. Dating back to a 1198 feudal land division between the Duke of Brabant and the Lord of Breda, the patchwork was frozen parcel-by-parcel under the 1843 Treaty of Maastricht, finalized in 1995, and today governs daily life via the Front Door Rule—cutting through homes like Loveren 2/19 and splitting the Zeeman store during 2020 COVID lockdowns.",
+    "facts": [
+      {
+        "date_or_metric": "30 Enclaves (22 BE + 8 NL)",
+        "claim": "Baarle-Hertog consists of 22 Belgian enclaves completely surrounded by the Netherlands, while Baarle-Nassau holds 8 Dutch exclaves—7 of which are second-order counter-enclaves inside Belgian enclaves H1 and H2, plus 1 Dutch exclave (N8) inside mainland Belgium.",
+        "source": "Baarle-Nassau & Baarle-Hertog, Wikipedia; Brendan Whyte (2004), En territoire belge"
+      },
+      {
+        "date_or_metric": "1198 / 1648 / 1843 / 1995",
+        "claim": "In 1198, Henry I, Duke of Brabant, divided scattered cultivated tax-bearing fields from the uncultivated lands granted to Godfried of Schoten, Lord of Breda. Separated by the 1648 Peace of Westphalia, Belgium and the Netherlands recorded all 5,732 cadastral parcels individually in Article 90 of the 1843 Treaty of Maastricht and finalized the last unassigned meadow (completing 30 enclaves) in 1995.",
+        "source": "Treaty of Maastricht (1843), Art. 90; Boundary Commission 1995 Survey"
+      },
+      {
+        "date_or_metric": "Loveren 2 / Loveren 19 (51.443995 N, 4.918202 E)",
+        "claim": "Under Baarle's Front Door Rule (Voordeurregel), a split building belongs to the country into which its front door opens. Because the Belgian–Dutch border bisects the front doorway of this 17th-century house in enclave H7, it carries two official street addresses—Loveren 2 (Belgium) and Loveren 19 (the Netherlands)—and two national flags.",
+        "source": "OpenStreetMap way 273189217 (Wikidata Q17457071); Dutch Rijksmonument #506252; Flemish Heritage #46388"
+      },
+      {
+        "date_or_metric": "March 2020 (Zeeman, Stationsstraat 1A)",
+        "claim": "At 51.443543 N, 4.927713 E (OSM way 468657822), the Zeeman retail shop has its entrance in the Netherlands while ~70% of its floor space extends into Belgian enclave H1. When Belgium closed non-essential stores in March 2020 while the Netherlands stayed open, the store cordoned off its Belgian interior with caution tape while keeping the Dutch half open.",
+        "source": "The Guardian (25 Mar 2020); OpenStreetMap node 4631512338 & way 468657822"
+      },
+      {
+        "date_or_metric": "2 Town Halls (~470 m apart)",
+        "claim": "Baarle operates with two mayors, two municipal councils, and two town halls—Gemeentehuis Baarle-Hertog (51.440090 N, 4.927075 E) and Gemeentehuis Baarle-Nassau (51.443456 N, 4.931085 E)—separated by roughly 470 meters.",
+        "source": "OpenStreetMap nodes 5570741265 & 2780597283"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "https://en.wikipedia.org/wiki/Baarle-Nassau",
+      "https://www.openstreetmap.org/relation/53137",
+      "https://www.openstreetmap.org/relation/47798",
+      "https://www.openstreetmap.org/way/273189217",
+      "https://www.openstreetmap.org/way/468657822",
+      "https://www.theguardian.com/world/2020/mar/25/shop-shuts-belgian-half-over-covid-19-but-keeps-dutch-half-open"
+    ]
+  },
+  "kml_layers": {
+    "belgium_whole_border": {
+      "name": "Whole Belgium Border (Red)",
+      "description": "Full coastline and international boundary outline of Belgium in red for the Scene 1 regional Benelux dive.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "country_border",
+        "osm_id": null,
+        "osm_type": null,
+        "name": "Belgium",
+        "bbox": null,
+        "admin_level": null,
+        "overpass_ql": null,
+        "as_outline": true,
+        "min_polygon_area_deg2": 0.05,
+        "max_polygon_area_deg2": null,
+        "refine_bbox": null,
+        "refine_osm_id": null,
+        "refine_osm_type": null,
+        "simplify_tolerance_m": 0.0,
+        "smooth_iterations": 0,
+        "fallback_geometry_type": "polyline",
+        "fallback_coords": [
+          [
+            51.386,
+            4.226
+          ],
+          [
+            51.469,
+            5.031
+          ],
+          [
+            51.126,
+            5.827
+          ],
+          [
+            50.844,
+            5.639
+          ],
+          [
+            50.597,
+            6.236
+          ],
+          [
+            50.316,
+            6.364
+          ],
+          [
+            49.92,
+            5.744
+          ],
+          [
+            49.554,
+            5.815
+          ],
+          [
+            49.788,
+            4.868
+          ],
+          [
+            50.153,
+            4.819
+          ],
+          [
+            49.972,
+            4.149
+          ],
+          [
+            50.246,
+            4.175
+          ],
+          [
+            50.751,
+            2.759
+          ],
+          [
+            51.097,
+            2.525
+          ],
+          [
+            51.386,
+            4.226
+          ]
+        ],
+        "fallback_lines": []
+      },
+      "procedural": null,
+      "style": {
+        "line_color": "#FF3B30",
+        "line_opacity": 0.96,
+        "line_width": 4.5,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.55,
+        "glow_width_multiplier": 1.8,
+        "fill_color": null,
+        "fill_opacity": 0.25,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    },
+    "netherlands_whole_border": {
+      "name": "Whole Netherlands Border (Blue)",
+      "description": "Full coastline and international boundary outline of the Netherlands in blue for the Scene 1 regional Benelux dive.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "country_border",
+        "osm_id": null,
+        "osm_type": null,
+        "name": "Netherlands",
+        "bbox": null,
+        "admin_level": null,
+        "overpass_ql": null,
+        "as_outline": true,
+        "min_polygon_area_deg2": 0.05,
+        "max_polygon_area_deg2": null,
+        "refine_bbox": null,
+        "refine_osm_id": null,
+        "refine_osm_type": null,
+        "simplify_tolerance_m": 0.0,
+        "smooth_iterations": 0,
+        "fallback_geometry_type": "polyline",
+        "fallback_coords": [
+          [
+            50.75,
+            5.994
+          ],
+          [
+            50.844,
+            5.639
+          ],
+          [
+            51.153,
+            5.796
+          ],
+          [
+            51.469,
+            5.031
+          ],
+          [
+            51.356,
+            4.374
+          ],
+          [
+            51.541,
+            3.449
+          ],
+          [
+            51.472,
+            4.274
+          ],
+          [
+            51.811,
+            3.947
+          ],
+          [
+            52.941,
+            4.769
+          ],
+          [
+            53.375,
+            5.874
+          ],
+          [
+            53.441,
+            6.816
+          ],
+          [
+            53.282,
+            7.197
+          ],
+          [
+            52.651,
+            7.033
+          ],
+          [
+            52.53,
+            6.692
+          ],
+          [
+            52.266,
+            7.02
+          ],
+          [
+            51.911,
+            6.742
+          ],
+          [
+            51.803,
+            5.949
+          ],
+          [
+            51.45,
+            6.199
+          ],
+          [
+            51.03,
+            5.858
+          ],
+          [
+            50.75,
+            5.994
+          ]
+        ],
+        "fallback_lines": []
+      },
+      "procedural": null,
+      "style": {
+        "line_color": "#2979FF",
+        "line_opacity": 0.96,
+        "line_width": 4.5,
+        "glow_enabled": true,
+        "glow_color": "#091422",
+        "glow_opacity": 0.45,
+        "glow_width_multiplier": 1.7,
+        "fill_color": null,
+        "fill_opacity": 0.25,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    },
+    "baarle_hertog_enclaves": {
+      "name": "Baarle-Hertog Belgian Enclaves (Red)",
+      "description": "All Belgian enclaves inside the Netherlands fetched from OSM relation 53137 (with interior holes preserved for nested Dutch counter-enclaves).",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "nominatim",
+        "osm_id": 53137,
+        "osm_type": "relation",
+        "name": null,
+        "bbox": null,
+        "admin_level": null,
+        "overpass_ql": null,
+        "as_outline": false,
+        "min_polygon_area_deg2": 0.0,
+        "max_polygon_area_deg2": 0.0003,
+        "refine_bbox": null,
+        "refine_osm_id": null,
+        "refine_osm_type": null,
+        "simplify_tolerance_m": 0.0,
+        "smooth_iterations": 0,
+        "fallback_geometry_type": "polygon",
+        "fallback_coords": [
+          [
+            51.43612,
+            4.93997
+          ],
+          [
+            51.43945,
+            4.93988
+          ],
+          [
+            51.43932,
+            4.93879
+          ],
+          [
+            51.43799,
+            4.93904
+          ],
+          [
+            51.43779,
+            4.93643
+          ],
+          [
+            51.43916,
+            4.93458
+          ],
+          [
+            51.43967,
+            4.93643
+          ],
+          [
+            51.44088,
+            4.93374
+          ],
+          [
+            51.44211,
+            4.93427
+          ],
+          [
+            51.44188,
+            4.93811
+          ],
+          [
+            51.44344,
+            4.93847
+          ],
+          [
+            51.44183,
+            4.93953
+          ],
+          [
+            51.44472,
+            4.93812
+          ],
+          [
+            51.44428,
+            4.93548
+          ],
+          [
+            51.44635,
+            4.93555
+          ],
+          [
+            51.44421,
+            4.93326
+          ],
+          [
+            51.44316,
+            4.93373
+          ],
+          [
+            51.4416,
+            4.9287
+          ],
+          [
+            51.44009,
+            4.9297
+          ],
+          [
+            51.43855,
+            4.9283
+          ],
+          [
+            51.44278,
+            4.92579
+          ],
+          [
+            51.44362,
+            4.92806
+          ],
+          [
+            51.44389,
+            4.92373
+          ],
+          [
+            51.4449,
+            4.9231
+          ],
+          [
+            51.44493,
+            4.92431
+          ],
+          [
+            51.4457,
+            4.9221
+          ],
+          [
+            51.44631,
+            4.92402
+          ],
+          [
+            51.44738,
+            4.92303
+          ],
+          [
+            51.44578,
+            4.9183
+          ],
+          [
+            51.44531,
+            4.92124
+          ],
+          [
+            51.44266,
+            4.92237
+          ],
+          [
+            51.44067,
+            4.91919
+          ],
+          [
+            51.4404,
+            4.9212
+          ],
+          [
+            51.43809,
+            4.9198
+          ],
+          [
+            51.4369,
+            4.92121
+          ],
+          [
+            51.43528,
+            4.91806
+          ],
+          [
+            51.43536,
+            4.91501
+          ],
+          [
+            51.43386,
+            4.92599
+          ],
+          [
+            51.43051,
+            4.92881
+          ],
+          [
+            51.43102,
+            4.9336
+          ],
+          [
+            51.42947,
+            4.93615
+          ],
+          [
+            51.43074,
+            4.9397
+          ],
+          [
+            51.43412,
+            4.93994
+          ],
+          [
+            51.43424,
+            4.93624
+          ],
+          [
+            51.43612,
+            4.93997
+          ]
+        ],
+        "fallback_lines": []
+      },
+      "procedural": null,
+      "style": {
+        "line_color": "#FF3B30",
+        "line_opacity": 1.0,
+        "line_width": 3.8,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.78,
+        "glow_width_multiplier": 2.4,
+        "fill_color": "#FF3B30",
+        "fill_opacity": 0.16,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    },
+    "baarle_nassau_counter_enclaves": {
+      "name": "Baarle-Nassau Dutch Counter-Enclaves (Blue)",
+      "description": "Dutch counter-enclaves nested inside Belgian enclaves H1 and H2 (plus N8), fetched from OSM relation 47798 excluding the surrounding Dutch mainland.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "nominatim",
+        "osm_id": 47798,
+        "osm_type": "relation",
+        "name": null,
+        "bbox": null,
+        "admin_level": null,
+        "overpass_ql": null,
+        "as_outline": false,
+        "min_polygon_area_deg2": 0.0,
+        "max_polygon_area_deg2": 0.0003,
+        "refine_bbox": null,
+        "refine_osm_id": null,
+        "refine_osm_type": null,
+        "simplify_tolerance_m": 0.0,
+        "smooth_iterations": 0,
+        "fallback_geometry_type": "polygon",
+        "fallback_coords": [
+          [
+            51.43925,
+            4.9215
+          ],
+          [
+            51.43878,
+            4.92233
+          ],
+          [
+            51.43768,
+            4.92232
+          ],
+          [
+            51.43765,
+            4.9237
+          ],
+          [
+            51.43914,
+            4.92475
+          ],
+          [
+            51.43983,
+            4.92328
+          ],
+          [
+            51.44073,
+            4.92486
+          ],
+          [
+            51.44111,
+            4.92431
+          ],
+          [
+            51.44174,
+            4.92512
+          ],
+          [
+            51.44186,
+            4.92412
+          ],
+          [
+            51.43925,
+            4.9215
+          ]
+        ],
+        "fallback_lines": []
+      },
+      "procedural": null,
+      "style": {
+        "line_color": "#2979FF",
+        "line_opacity": 1.0,
+        "line_width": 3.8,
+        "glow_enabled": true,
+        "glow_color": "#091422",
+        "glow_opacity": 0.78,
+        "glow_width_multiplier": 2.4,
+        "fill_color": "#2979FF",
+        "fill_opacity": 0.18,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    },
+    "loveren_house_footprint": {
+      "name": "Loveren 2 / Loveren 19 Split House",
+      "description": "Exact OSM building footprint (way 273189217) whose front doorway is bisected by Belgian enclave H7.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "landmark_polygon",
+        "osm_id": 273189217,
+        "osm_type": "way",
+        "name": null,
+        "bbox": [
+          51.4437,
+          4.9178,
+          51.4443,
+          4.9186
+        ],
+        "admin_level": null,
+        "overpass_ql": null,
+        "as_outline": false,
+        "min_polygon_area_deg2": 0.0,
+        "max_polygon_area_deg2": null,
+        "refine_bbox": null,
+        "refine_osm_id": null,
+        "refine_osm_type": null,
+        "simplify_tolerance_m": 0.0,
+        "smooth_iterations": 0,
+        "fallback_geometry_type": "polygon",
+        "fallback_coords": [
+          [
+            51.444012,
+            4.918094
+          ],
+          [
+            51.444056,
+            4.918109
+          ],
+          [
+            51.444026,
+            4.918327
+          ],
+          [
+            51.443934,
+            4.918295
+          ],
+          [
+            51.443964,
+            4.918078
+          ],
+          [
+            51.444012,
+            4.918094
+          ]
+        ],
+        "fallback_lines": []
+      },
+      "procedural": null,
+      "style": {
+        "line_color": "#00E5FF",
+        "line_opacity": 1.0,
+        "line_width": 4.2,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.8,
+        "glow_width_multiplier": 2.4,
+        "fill_color": "#00E5FF",
+        "fill_opacity": 0.18,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    },
+    "zeeman_store_footprint": {
+      "name": "Zeeman Split Store Footprint (Stationsstraat 1A)",
+      "description": "Exact OSM retail building footprint (way 468657822) straddling the Belgian H1 border where half the shop closed during 2020 lockdowns.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "landmark_polygon",
+        "osm_id": 468657822,
+        "osm_type": "way",
+        "name": null,
+        "bbox": [
+          51.4432,
+          4.9273,
+          51.4439,
+          4.9281
+        ],
+        "admin_level": null,
+        "overpass_ql": null,
+        "as_outline": false,
+        "min_polygon_area_deg2": 0.0,
+        "max_polygon_area_deg2": null,
+        "refine_bbox": null,
+        "refine_osm_id": null,
+        "refine_osm_type": null,
+        "simplify_tolerance_m": 0.0,
+        "smooth_iterations": 0,
+        "fallback_geometry_type": "polygon",
+        "fallback_coords": [
+          [
+            51.443414,
+            4.927679
+          ],
+          [
+            51.44342,
+            4.92778
+          ],
+          [
+            51.443507,
+            4.927769
+          ],
+          [
+            51.44355,
+            4.92777
+          ],
+          [
+            51.443635,
+            4.927786
+          ],
+          [
+            51.443677,
+            4.927653
+          ],
+          [
+            51.443524,
+            4.927663
+          ],
+          [
+            51.443414,
+            4.927679
+          ]
+        ],
+        "fallback_lines": []
+      },
+      "procedural": null,
+      "style": {
+        "line_color": "#FFD60A",
+        "line_opacity": 1.0,
+        "line_width": 4.2,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.8,
+        "glow_width_multiplier": 2.4,
+        "fill_color": "#FFD60A",
+        "fill_opacity": 0.18,
+        "altitude_m": 0.0,
+        "extrude": false
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook_benelux_dive",
+      "name": "Benelux Hover to Baarle Plunge",
+      "duration_sec": 5.5,
+      "vo_lines": [
+        "In this European town, your living room can sit in Belgium while your kitchen sits in the Netherlands."
+      ],
+      "camera_module": "fly_to",
+      "camera_params": {
+        "lat": null,
+        "lon": null,
+        "target_elevation_m": 25.0,
+        "start_lat": 51.35,
+        "start_lon": 5.0,
+        "end_lat": 51.441,
+        "end_lon": 4.93,
+        "altitude_m": null,
+        "start_altitude_m": 920000.0,
+        "end_altitude_m": 4200.0,
+        "cruise_altitude_m": 920000.0,
+        "span_width_m": null,
+        "tilt": 0.0,
+        "start_tilt": 0.0,
+        "end_tilt": 26.0,
+        "heading": 0.0,
+        "start_heading": 0.0,
+        "end_heading": 0.0,
+        "roll": 0.0,
+        "fov": null,
+        "radius_m": null,
+        "start_azimuth_deg": 200.0,
+        "sweep_deg": 65.0,
+        "start_distance_m": null,
+        "end_distance_m": null,
+        "approach_azimuth_deg": null,
+        "kml_layer_id": null,
+        "waypoints": [],
+        "reverse_path": false,
+        "look_ahead_m": 450.0,
+        "camera_back_offset_m": 650.0,
+        "lateral_offset_m": 0.0,
+        "drift_distance_m": 0.0,
+        "drift_bearing_deg": 90.0,
+        "zoom_factor": 1.0,
+        "easing": "ease_in_out",
+        "safe_zone_bias_y": null,
+        "keyframe_step_frames": 3
+      },
+      "mood": "crisp_documentary",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "belgium_whole_border",
+        "netherlands_whole_border",
+        "baarle_hertog_enclaves",
+        "baarle_nassau_counter_enclaves"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Baarle Cluster",
+          "lat": 51.441,
+          "lon": 4.93,
+          "altitude_m": 28.0,
+          "label_hint": "BAARLE (BE + NL ENCLAVE MAZE)"
+        },
+        {
+          "name": "Netherlands Label",
+          "lat": 51.92,
+          "lon": 5.15,
+          "altitude_m": 25.0,
+          "label_hint": "NETHERLANDS + Flag"
+        },
+        {
+          "name": "Belgium Label",
+          "lat": 50.85,
+          "lon": 4.65,
+          "altitude_m": 25.0,
+          "label_hint": "BELGIUM + Flag"
+        }
+      ],
+      "archival_queries": [
+        "Flag Map of Baarle-Hertog Baarle-Nassau"
+      ],
+      "resolve_notes": {
+        "callout_text": [
+          "LIVING ROOM: BELGIUM",
+          "KITCHEN: NETHERLANDS"
+        ],
+        "flags": [
+          "BE",
+          "NL"
+        ],
+        "effects": [
+          "Bold hook text card on frame 1",
+          "Pulse Belgium/NL country labels during dive"
+        ],
+        "transitions": "Direct frame-1 cold open",
+        "sfx_cues": [
+          "Sharp satellite dive whoosh (-12 dB)",
+          "Crisp tick on 'Netherlands' (-14 dB)"
+        ],
+        "archival_placement": "Keep map 100% unobstructed during the Benelux plunge"
+      }
+    },
+    {
+      "id": "enclave_mosaic_reveal",
+      "name": "30-Enclave Town Center Mosaic Reveal",
+      "duration_sec": 8.5,
+      "vo_lines": [
+        "Welcome to Baarle—where twenty-two Belgian enclaves sit inside the Netherlands, with seven Dutch counter-enclaves nested right back inside Belgium."
+      ],
+      "camera_module": "top_down_reveal",
+      "camera_params": {
+        "lat": 51.4408,
+        "lon": 4.9302,
+        "target_elevation_m": 25.0,
+        "start_lat": null,
+        "start_lon": null,
+        "end_lat": null,
+        "end_lon": null,
+        "altitude_m": null,
+        "start_altitude_m": null,
+        "end_altitude_m": null,
+        "cruise_altitude_m": null,
+        "span_width_m": 2150.0,
+        "tilt": 4.0,
+        "start_tilt": null,
+        "end_tilt": null,
+        "heading": 0.0,
+        "start_heading": null,
+        "end_heading": null,
+        "roll": 0.0,
+        "fov": null,
+        "radius_m": null,
+        "start_azimuth_deg": 200.0,
+        "sweep_deg": 65.0,
+        "start_distance_m": null,
+        "end_distance_m": null,
+        "approach_azimuth_deg": null,
+        "kml_layer_id": null,
+        "waypoints": [],
+        "reverse_path": false,
+        "look_ahead_m": 450.0,
+        "camera_back_offset_m": 650.0,
+        "lateral_offset_m": 0.0,
+        "drift_distance_m": 0.0,
+        "drift_bearing_deg": 90.0,
+        "zoom_factor": 1.0,
+        "easing": "ease_in_out",
+        "safe_zone_bias_y": null,
+        "keyframe_step_frames": 3
+      },
+      "mood": "clean_cartographic",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "baarle_hertog_enclaves",
+        "baarle_nassau_counter_enclaves"
+      ],
+      "clean_plate_reveal": true,
+      "track_points": [
+        {
+          "name": "Enclave H1",
+          "lat": 51.4385,
+          "lon": 4.9295,
+          "altitude_m": 28.0,
+          "label_hint": "22 BELGIAN ENCLAVES (RED)"
+        },
+        {
+          "name": "Dutch Counter-Enclave",
+          "lat": 51.4395,
+          "lon": 4.9234,
+          "altitude_m": 28.0,
+          "label_hint": "7 DUTCH COUNTER-ENCLAVES (BLUE)"
+        }
+      ],
+      "archival_queries": [
+        "Baarle-Hertog and Baarle-Nassau border"
+      ],
+      "resolve_notes": {
+        "callout_text": [
+          "22 BELGIAN ENCLAVES",
+          "7 DUTCH COUNTER-ENCLAVES",
+          "30 TOTAL FRAGMENTS"
+        ],
+        "flags": [
+          "BE",
+          "NL"
+        ],
+        "effects": [
+          "Clean-plate opacity fade: V2 clean_plate -> V3 enclave KML overlay 0% to 100% over 14 frames right on 'twenty-two'"
+        ],
+        "transitions": "Hard cut from Benelux dive",
+        "sfx_cues": [
+          "Glass-shatter / map-snap SFX when red/blue enclaves illuminate (-14 dB)"
+        ],
+        "archival_placement": "Keep full overhead jigsaw mosaic readable; optional tiny corner legend"
+      }
+    },
+    {
+      "id": "medieval_street_glide",
+      "name": "Low Oblique Glide Across Split Streets",
+      "duration_sec": 8.5,
+      "vo_lines": [
+        "It began as scattered medieval fields traded in 1198. When nineteenth-century treaty mapmakers couldn't untangle the patchwork, they simply locked every crooked property line in place."
+      ],
+      "camera_module": "border_trace",
+      "camera_params": {
+        "lat": null,
+        "lon": null,
+        "target_elevation_m": 25.0,
+        "start_lat": null,
+        "start_lon": null,
+        "end_lat": null,
+        "end_lon": null,
+        "altitude_m": null,
+        "start_altitude_m": 560.0,
+        "end_altitude_m": 340.0,
+        "cruise_altitude_m": null,
+        "span_width_m": null,
+        "tilt": 46.0,
+        "start_tilt": null,
+        "end_tilt": null,
+        "heading": 0.0,
+        "start_heading": null,
+        "end_heading": null,
+        "roll": 0.0,
+        "fov": null,
+        "radius_m": null,
+        "start_azimuth_deg": 200.0,
+        "sweep_deg": 65.0,
+        "start_distance_m": null,
+        "end_distance_m": null,
+        "approach_azimuth_deg": null,
+        "kml_layer_id": null,
+        "waypoints": [
+          [
+            51.4345,
+            4.9335
+          ],
+          [
+            51.4375,
+            4.9318
+          ],
+          [
+            51.4398,
+            4.9295
+          ],
+          [
+            51.4418,
+            4.9288
+          ],
+          [
+            51.4434,
+            4.9277
+          ],
+          [
+            51.4445,
+            4.925
+          ],
+          [
+            51.4441,
+            4.9205
+          ],
+          [
+            51.444,
+            4.9182
+          ]
+        ],
+        "reverse_path": false,
+        "look_ahead_m": 220.0,
+        "camera_back_offset_m": 310.0,
+        "lateral_offset_m": 135.0,
+        "drift_distance_m": 0.0,
+        "drift_bearing_deg": 90.0,
+        "zoom_factor": 1.0,
+        "easing": "ease_in_out",
+        "safe_zone_bias_y": null,
+        "keyframe_step_frames": 3
+      },
+      "mood": "golden_hour",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "baarle_hertog_enclaves",
+        "baarle_nassau_counter_enclaves"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Molenstraat Crossings",
+          "lat": 51.4385,
+          "lon": 4.9324,
+          "altitude_m": 28.0,
+          "label_hint": "9+ BORDER CROSSINGS ON ONE ROAD"
+        },
+        {
+          "name": "Treaty Marker 214-215",
+          "lat": 51.443,
+          "lon": 4.9308,
+          "altitude_m": 28.0,
+          "label_hint": "1843 TREATY OF MAASTRICHT"
+        }
+      ],
+      "archival_queries": [
+        "Grenspaal Baarle",
+        "Baarle border 110330"
+      ],
+      "resolve_notes": {
+        "callout_text": [
+          "1198 FEUDAL LAND DEAL",
+          "1843 TREATY OF MAASTRICHT (5,732 PARCELS)"
+        ],
+        "flags": [],
+        "effects": [
+          "2.5D archival Polaroid card of historic Baarle border post sliding in upper-right for 2.5s"
+        ],
+        "transitions": "Hard cut on 'It began'",
+        "sfx_cues": [
+          "Paper flip + wax-seal thump on '1198' (-14 dB)"
+        ],
+        "archival_placement": "Upper-right tilted archival cutout over V2 golden-hour town fly-over"
+      }
+    },
+    {
+      "id": "front_door_orbit",
+      "name": "Front Door Rule Orbit at Loveren 2 / 19",
+      "duration_sec": 9.0,
+      "vo_lines": [
+        "To stop neighborly chaos, Baarle invented the Front Door Rule: your house belongs to whichever country your door faces—so this doorway splits down the middle with two flags."
+      ],
+      "camera_module": "orbit_poi",
+      "camera_params": {
+        "lat": 51.443995,
+        "lon": 4.918202,
+        "target_elevation_m": 25.0,
+        "start_lat": null,
+        "start_lon": null,
+        "end_lat": null,
+        "end_lon": null,
+        "altitude_m": 155.0,
+        "start_altitude_m": null,
+        "end_altitude_m": null,
+        "cruise_altitude_m": null,
+        "span_width_m": null,
+        "tilt": 48.0,
+        "start_tilt": null,
+        "end_tilt": null,
+        "heading": 0.0,
+        "start_heading": null,
+        "end_heading": null,
+        "roll": 0.0,
+        "fov": null,
+        "radius_m": null,
+        "start_azimuth_deg": 165.0,
+        "sweep_deg": 65.0,
+        "start_distance_m": null,
+        "end_distance_m": null,
+        "approach_azimuth_deg": null,
+        "kml_layer_id": null,
+        "waypoints": [],
+        "reverse_path": false,
+        "look_ahead_m": 450.0,
+        "camera_back_offset_m": 650.0,
+        "lateral_offset_m": 0.0,
+        "drift_distance_m": 0.0,
+        "drift_bearing_deg": 90.0,
+        "zoom_factor": 1.0,
+        "easing": "ease_in_out",
+        "safe_zone_bias_y": null,
+        "keyframe_step_frames": 3
+      },
+      "mood": "crisp_documentary",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "baarle_hertog_enclaves",
+        "loveren_house_footprint"
+      ],
+      "clean_plate_reveal": true,
+      "track_points": [
+        {
+          "name": "Loveren 2-19 Doorway",
+          "lat": 51.443995,
+          "lon": 4.918202,
+          "altitude_m": 32.0,
+          "label_hint": "LOVEREN 2 (BE) · LOVEREN 19 (NL)"
+        }
+      ],
+      "archival_queries": [
+        "Loveren 2 Baarle-Hertog",
+        "Baarle-Hertog Baarle-Nassau 08"
+      ],
+      "resolve_notes": {
+        "callout_text": [
+          "THE FRONT DOOR RULE",
+          "LOVEREN 2 (BE) / LOVEREN 19 (NL)"
+        ],
+        "flags": [
+          "BE",
+          "NL"
+        ],
+        "effects": [
+          "Clean-plate fade revealing cyan house outline & red H7 border slicing through the doorway",
+          "Slide in real Wikimedia split-door photo on upper-left card"
+        ],
+        "transitions": "Hard cut onto Loveren 2/19 rooftop orbit",
+        "sfx_cues": [
+          "Doorbell / wooden knock foley (-14 dB)",
+          "Camera shutter click on split-door photo"
+        ],
+        "archival_placement": "Upper-left 2.5D card showing real Loveren 2/19 split door with two flags (3.2s)"
+      }
+    },
+    {
+      "id": "zeeman_covid_tilt",
+      "name": "Low-Altitude Tilt Over Zeeman Split Store (2020)",
+      "duration_sec": 10.0,
+      "vo_lines": [
+        "Usually no one notices—until 2020 lockdowns forced Belgium to shut non-essential stores while the Netherlands stayed open. One clothing shop literally taped off its Belgian half inside."
+      ],
+      "camera_module": "low_altitude_tilt",
+      "camera_params": {
+        "lat": 51.443543,
+        "lon": 4.927713,
+        "target_elevation_m": 25.0,
+        "start_lat": null,
+        "start_lon": null,
+        "end_lat": null,
+        "end_lon": null,
+        "altitude_m": null,
+        "start_altitude_m": 145.0,
+        "end_altitude_m": 235.0,
+        "cruise_altitude_m": null,
+        "span_width_m": null,
+        "tilt": 0.0,
+        "start_tilt": 30.0,
+        "end_tilt": 64.0,
+        "heading": 0.0,
+        "start_heading": null,
+        "end_heading": null,
+        "roll": 0.0,
+        "fov": null,
+        "radius_m": null,
+        "start_azimuth_deg": 200.0,
+        "sweep_deg": -22.0,
+        "start_distance_m": null,
+        "end_distance_m": null,
+        "approach_azimuth_deg": 205.0,
+        "kml_layer_id": null,
+        "waypoints": [],
+        "reverse_path": false,
+        "look_ahead_m": 450.0,
+        "camera_back_offset_m": 650.0,
+        "lateral_offset_m": 0.0,
+        "drift_distance_m": 0.0,
+        "drift_bearing_deg": 90.0,
+        "zoom_factor": 1.0,
+        "easing": "ease_in_out",
+        "safe_zone_bias_y": null,
+        "keyframe_step_frames": 3
+      },
+      "mood": "dramatic_overcast",
+      "transition_in": "cut",
+      "active_kml_layers": [
+        "baarle_hertog_enclaves",
+        "baarle_nassau_counter_enclaves",
+        "zeeman_store_footprint"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Zeeman NL Entrance",
+          "lat": 51.443452,
+          "lon": 4.927683,
+          "altitude_m": 31.0,
+          "label_hint": "NL ENTRANCE: OPEN (STATIONSSTRAAT 1A)"
+        },
+        {
+          "name": "Zeeman BE Interior",
+          "lat": 51.443615,
+          "lon": 4.927705,
+          "altitude_m": 31.0,
+          "label_hint": "BE SIDE (~70% FLOOR): CLOSED"
+        }
+      ],
+      "archival_queries": [
+        "Baarle border 114852"
+      ],
+      "resolve_notes": {
+        "callout_text": [
+          "MARCH 2020 LOCKDOWN",
+          "NL HALF: OPEN | BE HALF: TAPED SHUT"
+        ],
+        "flags": [
+          "NL",
+          "BE"
+        ],
+        "effects": [
+          "Fusion animated yellow/black caution-tape bar across Zeeman Track Points",
+          "Red 'CLOSED (BE)' vs Green 'OPEN (NL)' floor-split tags pinned to roof"
+        ],
+        "transitions": "Hard cut on 'Usually'",
+        "sfx_cues": [
+          "Deep documentary sub-boom on '2020 lockdowns' (-13 dB)",
+          "Crisp tape-rip foley on 'taped off'"
+        ],
+        "archival_placement": "Keep 3D Zeeman retail building roof centered so Fusion split-store labels do the storytelling (zero copyrighted press photos needed)"
+      }
+    },
+    {
+      "id": "town_pullback_loop",
+      "name": "Twilight Pullback Over Crosses & Twin Town Halls",
+      "duration_sec": 7.5,
+      "vo_lines": [
+        "Today, thirty international border fragments weave through white sidewalk crosses across one peaceful village—and that’s why..."
+      ],
+      "camera_module": "pullback_reveal",
+      "camera_params": {
+        "lat": 51.4415,
+        "lon": 4.929,
+        "target_elevation_m": 25.0,
+        "start_lat": null,
+        "start_lon": null,
+        "end_lat": null,
+        "end_lon": null,
+        "altitude_m": null,
+        "start_altitude_m": 420.0,
+        "end_altitude_m": 5800.0,
+        "cruise_altitude_m": null,
+        "span_width_m": null,
+        "tilt": 0.0,
+        "start_tilt": 48.0,
+        "end_tilt": 12.0,
+        "heading": 0.0,
+        "start_heading": 16.0,
+        "end_heading": 0.0,
+        "roll": 0.0,
+        "fov": null,
+        "radius_m": null,
+        "start_azimuth_deg": 200.0,
+        "sweep_deg": 65.0,
+        "start_distance_m": null,
+        "end_distance_m": null,
+        "approach_azimuth_deg": null,
+        "kml_layer_id": null,
+        "waypoints": [],
+        "reverse_path": false,
+        "look_ahead_m": 450.0,
+        "camera_back_offset_m": 650.0,
+        "lateral_offset_m": 0.0,
+        "drift_distance_m": 0.0,
+        "drift_bearing_deg": 90.0,
+        "zoom_factor": 1.0,
+        "easing": "ease_in_out",
+        "safe_zone_bias_y": null,
+        "keyframe_step_frames": 3
+      },
+      "mood": "twilight_mystery",
+      "transition_in": "smooth",
+      "active_kml_layers": [
+        "baarle_hertog_enclaves",
+        "baarle_nassau_counter_enclaves"
+      ],
+      "clean_plate_reveal": false,
+      "track_points": [
+        {
+          "name": "Baarle-Hertog Town Hall",
+          "lat": 51.44009,
+          "lon": 4.927075,
+          "altitude_m": 32.0,
+          "label_hint": "BELGIAN TOWN HALL"
+        },
+        {
+          "name": "Baarle-Nassau Town Hall",
+          "lat": 51.443456,
+          "lon": 4.931085,
+          "altitude_m": 32.0,
+          "label_hint": "DUTCH TOWN HALL (470m AWAY)"
+        }
+      ],
+      "archival_queries": [
+        "Gemeentehuis Baarle-Hertog",
+        "Gemeentehuis Baarle-Nassau"
+      ],
+      "resolve_notes": {
+        "callout_text": [
+          "2 TOWN HALLS · 2 MAYORS · 1 VILLAGE",
+          "30 ENCLAVES"
+        ],
+        "flags": [
+          "BE",
+          "NL"
+        ],
+        "effects": [
+          "Brief 2.5D white-cross pavement photo card (0:42–0:44), then clean pullback",
+          "Hold full vocal energy into 'and that's why...' with 0.1s micro-cut straight back to Scene 1 frame 0"
+        ],
+        "transitions": "Seamless audio-visual loop back to Scene 1 ('In this European town...')",
+        "sfx_cues": [
+          "Reverse riser whoosh bridging cleanly into Scene 1 dive whoosh (-14 dB)"
+        ],
+        "archival_placement": "Show white +++ sidewalk cross photo early in the beat, then pull out clean to glowing mosaic"
+      }
+    }
+  ]
+}

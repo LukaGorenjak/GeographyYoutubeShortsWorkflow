@@ -200,3 +200,51 @@ def test_merge_single_linestring_and_country_border_helpers(tmp_path: Path) -> N
     offline_geom = fetch_osm_layer("usa", "USA", spec, tmp_path / "empty_cache", offline=True)
     assert len(offline_geom.lines) == 2
 
+
+def test_polygon_holes_kml_and_max_area_filtering(tmp_path: Path) -> None:
+    import json
+    from geo_shorts.kml.builder import _write_kml_document
+    from geo_shorts.kml.gis_fetch import ResolvedGeometry, _query_nominatim_with_holes
+    from geo_shorts.schema import KmlLayerSpec, OsmFetchSpec
+
+    # Verify max_polygon_area_deg2 isolates small enclaves and preserves interior holes
+    cache_dir = tmp_path / "gis_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    fake_gj = {
+        "type": "MultiPolygon",
+        "coordinates": [
+            [[[4.0, 51.0], [5.0, 51.0], [5.0, 52.0], [4.0, 52.0], [4.0, 51.0]]],
+            [
+                [[4.92, 51.43], [4.94, 51.43], [4.94, 51.445], [4.92, 51.445], [4.92, 51.43]],
+                [[4.925, 51.435], [4.93, 51.435], [4.93, 51.438], [4.925, 51.438], [4.925, 51.435]],
+            ],
+        ],
+    }
+    (cache_dir / "nominatim_R99999.json").write_text(json.dumps(fake_gj), encoding="utf-8")
+
+    spec = OsmFetchSpec(
+        query_type="nominatim",
+        osm_id=99999,
+        osm_type="relation",
+        max_polygon_area_deg2=0.01,
+    )
+    lines, polys, holes = _query_nominatim_with_holes(spec, cache_dir=cache_dir)
+    assert lines == []
+    assert len(polys) == 1
+    assert len(holes) == 1 and len(holes[0]) == 1
+
+    # Verify KML builder emits <innerBoundaryIs> and passes validate_kml_file
+    layer_spec = KmlLayerSpec(
+        name="Enclave With Hole",
+        source="osm_fetch",
+        osm=spec,
+        style={"line_color": "#FF3B30", "fill_color": "#FF3B30", "fill_opacity": 0.16, "glow_enabled": True},
+    )
+    geom = ResolvedGeometry(layer_id="enc", name="Enclave", polygons=polys, polygon_holes=holes)
+    out_kml = _write_kml_document("Enclave Test", [("enc", layer_spec, geom)], tmp_path / "enclave.kml")
+    xml_txt = out_kml.read_text(encoding="utf-8")
+    assert "<innerBoundaryIs>" in xml_txt
+    rep = validate_kml_file(out_kml)
+    assert rep.ok, rep.errors
+
+

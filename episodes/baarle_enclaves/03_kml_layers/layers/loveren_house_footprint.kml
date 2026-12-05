@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Loveren 2 / Loveren 19 Split House</name>
+    <Style id="loveren_house_footprint_outer">
+      <LineStyle>
+        <color>cc1b100b</color>
+        <width>10.08</width>
+      </LineStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="loveren_house_footprint_inner">
+      <LineStyle>
+        <color>ffffe500</color>
+        <width>4.20</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>2effe500</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>Loveren 2 / Loveren 19 Split House</name>
+      <description>Exact OSM building footprint (way 273189217) whose front doorway is bisected by Belgian enclave H7.</description>
+      <Placemark>
+        <name>loveren_house_footprint_casing_1</name>
+        <styleUrl>#loveren_house_footprint_outer</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <coordinates>4.9181088,51.4440558,0.0 4.9183271,51.4440260,0.0 4.9182947,51.4439338,0.0 4.9180783,51.4439641,0.0 4.9180942,51.4440118,0.0 4.9181088,51.4440558,0.0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>loveren_house_footprint_poly_1</name>
+        <styleUrl>#loveren_house_footprint_inner</styleUrl>
+        <Polygon>
+          <tessellate>1</tessellate>
+          <extrude>0</extrude>
+          <altitudeMode>clampToGround</altitudeMode>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>4.9181088,51.4440558,0.0 4.9183271,51.4440260,0.0 4.9182947,51.4439338,0.0 4.9180783,51.4439641,0.0 4.9180942,51.4440118,0.0 4.9181088,51.4440558,0.0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

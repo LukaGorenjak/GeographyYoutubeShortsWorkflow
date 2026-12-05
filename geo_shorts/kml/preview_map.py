@@ -59,6 +59,7 @@ def generate_preview_map(
                 "fill_opacity": st.fill_opacity,
                 "lines": geom.lines,
                 "polygons": geom.polygons,
+                "polygon_holes": geom.polygon_holes,
             }
         )
 
@@ -244,13 +245,19 @@ def generate_preview_map(
       const grp = L.layerGroup().addTo(map);
       kmlGroups[layer.id] = grp;
 
-      layer.polygons.forEach((ring) => {{
+      layer.polygons.forEach((ring, idx) => {{
+        const holes = (layer.polygon_holes && layer.polygon_holes[idx]) || [];
         if (layer.glow_enabled) {{
           L.polyline(ring, {{
             color: layer.glow_color, opacity: layer.glow_opacity, weight: layer.line_width * (layer.glow_width_multiplier || 2.2)
           }}).addTo(grp);
+          holes.forEach((h) => {{
+            L.polyline(h, {{
+              color: layer.glow_color, opacity: layer.glow_opacity, weight: layer.line_width * (layer.glow_width_multiplier || 2.2)
+            }}).addTo(grp);
+          }});
         }}
-        L.polygon(ring, {{
+        L.polygon([ring, ...holes], {{
           color: layer.line_color,
           opacity: layer.line_opacity,
           weight: layer.line_width,

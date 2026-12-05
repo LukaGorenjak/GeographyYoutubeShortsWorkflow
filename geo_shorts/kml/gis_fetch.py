@@ -42,6 +42,7 @@ class ResolvedGeometry:
     name: str
     lines: list[list[tuple[float, float]]] = field(default_factory=list)
     polygons: list[list[tuple[float, float]]] = field(default_factory=list)
+    polygon_holes: list[list[list[tuple[float, float]]]] = field(default_factory=list)
     source_note: str = ""
 
     @property
@@ -95,14 +96,19 @@ def _cache_key(spec: OsmFetchSpec) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:20]
 
 
-def _extract_lines_and_polys_from_geojson(
+def _extract_geojson_geometries(
     geojson: dict[str, Any],
-) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
-    """Extract `(lines, polygons)` in `(lat, lon)` order from a GeoJSON geometry object."""
+) -> tuple[
+    list[list[tuple[float, float]]],
+    list[list[tuple[float, float]]],
+    list[list[list[tuple[float, float]]]],
+]:
+    """Extract `(lines, polygons, polygon_holes)` in `(lat, lon)` order from a GeoJSON object."""
     gtype = geojson.get("type")
     coords = geojson.get("coordinates", [])
     lines: list[list[tuple[float, float]]] = []
     polys: list[list[tuple[float, float]]] = []
+    holes: list[list[list[tuple[float, float]]]] = []
 
     if gtype == "LineString":
         lines.append([(float(c[1]), float(c[0])) for c in coords])
@@ -112,15 +118,26 @@ def _extract_lines_and_polys_from_geojson(
     elif gtype == "Polygon":
         if coords:
             polys.append([(float(c[1]), float(c[0])) for c in coords[0]])
+            holes.append([[(float(c[1]), float(c[0])) for c in ring] for ring in coords[1:] if len(ring) >= 3])
     elif gtype == "MultiPolygon":
         for poly in coords:
             if poly:
                 polys.append([(float(c[1]), float(c[0])) for c in poly[0]])
+                holes.append([[(float(c[1]), float(c[0])) for c in ring] for ring in poly[1:] if len(ring) >= 3])
     elif gtype == "GeometryCollection":
         for geom in geojson.get("geometries", []):
-            l2, p2 = _extract_lines_and_polys_from_geojson(geom)
+            l2, p2, h2 = _extract_geojson_geometries(geom)
             lines.extend(l2)
             polys.extend(p2)
+            holes.extend(h2)
+    return lines, polys, holes
+
+
+def _extract_lines_and_polys_from_geojson(
+    geojson: dict[str, Any],
+) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
+    """Extract `(lines, polygons)` in `(lat, lon)` order from a GeoJSON geometry object."""
+    lines, polys, _holes = _extract_geojson_geometries(geojson)
     return lines, polys
 
 
@@ -309,11 +326,15 @@ def _lookup_nominatim_geojson(
     return None
 
 
-def _query_nominatim(
+def _query_nominatim_with_holes(
     spec: OsmFetchSpec,
     cache_dir: Path | None = None,
     timeout_sec: float = 25.0,
-) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
+) -> tuple[
+    list[list[tuple[float, float]]],
+    list[list[tuple[float, float]]],
+    list[list[list[tuple[float, float]]]],
+]:
     gj: dict[str, Any] | None = None
     if spec.osm_id is not None and spec.osm_type is not None:
         gj = _lookup_nominatim_geojson(
@@ -350,19 +371,58 @@ def _query_nominatim(
                 break
 
     if gj is None:
-        return [], []
+        return [], [], []
 
     if spec.query_type == "international_border" and spec.bbox is not None:
         geom = shape(gj).boundary
         s, w, n, e = spec.bbox
         seg = geom.intersection(box(w, s, e, n))
         raw_lines = _collect_linestrings(seg)
-        return _merge_and_clip_shapely(raw_lines, [], spec.bbox)
+        lines, polys = _merge_and_clip_shapely(raw_lines, [], spec.bbox)
+        return lines, polys, []
 
-    lines, polys = _extract_lines_and_polys_from_geojson(gj)
+    lines, polys, holes = _extract_geojson_geometries(gj)
+    if polys and (
+        spec.min_polygon_area_deg2 > 0.0
+        or spec.max_polygon_area_deg2 is not None
+        or spec.bbox is not None
+    ):
+        clip_box = box(spec.bbox[1], spec.bbox[0], spec.bbox[3], spec.bbox[2]) if spec.bbox is not None else None
+        kept_polys: list[list[tuple[float, float]]] = []
+        kept_holes: list[list[list[tuple[float, float]]]] = []
+        for idx, ring in enumerate(polys):
+            ring_holes = holes[idx] if idx < len(holes) else []
+            sh_poly = Polygon(
+                [(lon, lat) for lat, lon in ring],
+                [[(lon, lat) for lat, lon in hr] for hr in ring_holes if len(hr) >= 3],
+            )
+            area = sh_poly.area
+            if spec.min_polygon_area_deg2 > 0.0 and area < spec.min_polygon_area_deg2:
+                continue
+            if spec.max_polygon_area_deg2 is not None and area > spec.max_polygon_area_deg2:
+                continue
+            if clip_box is not None and not sh_poly.intersects(clip_box):
+                continue
+            kept_polys.append(ring)
+            kept_holes.append(ring_holes)
+        polys = kept_polys
+        holes = kept_holes
+
     if spec.as_outline and polys:
         lines.extend(polys)
+        for ring_holes in holes:
+            lines.extend(ring_holes)
         polys = []
+        holes = []
+    return lines, polys, holes
+
+
+def _query_nominatim(
+    spec: OsmFetchSpec,
+    cache_dir: Path | None = None,
+    timeout_sec: float = 25.0,
+) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
+    lines, polys, _holes = _query_nominatim_with_holes(spec, cache_dir=cache_dir, timeout_sec=timeout_sec)
     return lines, polys
 
 
@@ -669,6 +729,33 @@ def _postprocess_geometry(
     return final_lines, final_polys
 
 
+def _postprocess_polygon_holes(
+    holes_per_poly: list[list[list[tuple[float, float]]]],
+    spec: OsmFetchSpec,
+    ref_lat: float,
+) -> list[list[list[tuple[float, float]]]]:
+    if not holes_per_poly:
+        return []
+    tol_deg = _meters_to_deg(spec.simplify_tolerance_m, ref_lat)
+    out_all: list[list[list[tuple[float, float]]]] = []
+    for hlist in holes_per_poly:
+        out_holes: list[list[tuple[float, float]]] = []
+        for hole in hlist:
+            pts = list(hole)
+            if tol_deg > 0.0 and len(pts) > 4:
+                p = Polygon([(lon, lat) for lat, lon in pts]).simplify(tol_deg, preserve_topology=True)
+                if isinstance(p, Polygon) and not p.is_empty:
+                    pts = [(float(y), float(x)) for x, y in p.exterior.coords]
+            if spec.smooth_iterations > 0:
+                pts = chaikin_smooth(pts, iterations=spec.smooth_iterations, closed=True)
+            if len(pts) >= 3:
+                if pts[0] != pts[-1]:
+                    pts.append(pts[0])
+                out_holes.append(pts)
+        out_all.append(out_holes)
+    return out_all
+
+
 def fetch_osm_layer(
     layer_id: str,
     name: str,
@@ -684,13 +771,24 @@ def fetch_osm_layer(
         cached = json.loads(cache_file.read_text(encoding="utf-8"))
         lines = [[(float(p[0]), float(p[1])) for p in ln] for ln in cached.get("lines", [])]
         polys = [[(float(p[0]), float(p[1])) for p in pl] for pl in cached.get("polygons", [])]
+        holes = [
+            [[(float(p[0]), float(p[1])) for p in hr] for hr in hlist]
+            for hlist in cached.get("polygon_holes", [])
+        ]
         if lines or polys:
+            ref_lat = (
+                0.5 * (spec.bbox[0] + spec.bbox[2])
+                if spec.bbox
+                else (lines[0][0][0] if lines else (polys[0][0][0] if polys else 45.0))
+            )
             lines, polys = _postprocess_geometry(lines, polys, spec)
+            holes = _postprocess_polygon_holes(holes, spec, ref_lat)
             return ResolvedGeometry(
                 layer_id=layer_id,
                 name=name,
                 lines=lines,
                 polygons=polys,
+                polygon_holes=holes,
                 source_note=f"cache ({cached.get('origin', 'osm')})",
             )
 
@@ -698,6 +796,7 @@ def fetch_osm_layer(
     if not offline:
         lines: list[list[tuple[float, float]]] = []
         polys: list[list[tuple[float, float]]] = []
+        holes: list[list[list[tuple[float, float]]]] = []
         origin = ""
         last_err: Exception | None = None
 
@@ -707,15 +806,15 @@ def fetch_osm_layer(
             attempts.append(
                 ("natural_earth_50m", lambda: _query_country_border(spec, cache_dir))
             )
-            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec, cache_dir=cache_dir)))
+            attempts.append(("osm_nominatim", lambda: _query_nominatim_with_holes(spec, cache_dir=cache_dir)))
         elif spec.query_type == "nominatim" or (
             spec.query_type == "landmark_polygon" and (spec.osm_id is not None or spec.name)
         ):
-            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec, cache_dir=cache_dir)))
+            attempts.append(("osm_nominatim", lambda: _query_nominatim_with_holes(spec, cache_dir=cache_dir)))
             attempts.append(("osm_api_v06", lambda: _query_osm_api_v06(spec)))
             attempts.append(("osm_overpass", lambda: _query_overpass(spec)))
         elif spec.query_type == "international_border" and spec.osm_id is not None:
-            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec, cache_dir=cache_dir)))
+            attempts.append(("osm_nominatim", lambda: _query_nominatim_with_holes(spec, cache_dir=cache_dir)))
             attempts.append(("osm_api_v06", lambda: _query_osm_api_v06(spec)))
             attempts.append(("osm_overpass", lambda: _query_overpass(spec)))
             attempts.append(
@@ -731,7 +830,12 @@ def fetch_osm_layer(
 
         for label, fn in attempts:
             try:
-                lines, polys = fn()
+                res = fn()
+                if len(res) == 3:
+                    lines, polys, holes = res
+                else:
+                    lines, polys = res
+                    holes = []
                 if lines or polys:
                     origin = label
                     break
@@ -741,15 +845,25 @@ def fetch_osm_layer(
 
         if lines or polys:
             cache_file.write_text(
-                json.dumps({"origin": origin, "lines": lines, "polygons": polys}, indent=2),
+                json.dumps(
+                    {"origin": origin, "lines": lines, "polygons": polys, "polygon_holes": holes},
+                    indent=2,
+                ),
                 encoding="utf-8",
             )
+            ref_lat = (
+                0.5 * (spec.bbox[0] + spec.bbox[2])
+                if spec.bbox
+                else (lines[0][0][0] if lines else (polys[0][0][0] if polys else 45.0))
+            )
             lines, polys = _postprocess_geometry(lines, polys, spec)
+            holes = _postprocess_polygon_holes(holes, spec, ref_lat)
             return ResolvedGeometry(
                 layer_id=layer_id,
                 name=name,
                 lines=lines,
                 polygons=polys,
+                polygon_holes=holes,
                 source_note=origin,
             )
         fallback_reason = (
