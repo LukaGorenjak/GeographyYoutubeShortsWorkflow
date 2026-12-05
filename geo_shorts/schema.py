@@ -95,6 +95,7 @@ class OsmFetchSpec(BaseModel):
 
     query_type: Literal[
         "international_border",
+        "country_border",
         "admin_boundary",
         "waterway",
         "landmark_polygon",
@@ -110,6 +111,25 @@ class OsmFetchSpec(BaseModel):
     )
     admin_level: int | None = Field(default=None, ge=1, le=12)
     overpass_ql: str | None = Field(default=None, description="Custom Overpass QL body if query_type='overpass_raw'")
+    as_outline: bool = Field(
+        default=False,
+        description="Convert fetched polygon exterior rings into pure polyline outlines (ideal for country borders)",
+    )
+    min_polygon_area_deg2: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=500.0,
+        description="Optional minimum polygon area (deg^2) when extracting country_border outlines",
+    )
+    refine_bbox: tuple[float, float, float, float] | None = Field(
+        default=None,
+        description="Optional [south, west, north, east] corridor where coarse boundary rings are spliced with exact OSM geometry",
+    )
+    refine_osm_id: int | None = Field(
+        default=None,
+        description="Optional OSM relation/way ID used to fetch high-resolution corridor geometry for refine_bbox",
+    )
+    refine_osm_type: Literal["way", "relation", "node"] | None = None
     simplify_tolerance_m: float = Field(
         default=0.0,
         ge=0.0,
@@ -122,8 +142,12 @@ class OsmFetchSpec(BaseModel):
         default_factory=list,
         description="Offline/resilience fallback coordinates in [lat, lon] order",
     )
+    fallback_lines: list[list[tuple[float, float]]] = Field(
+        default_factory=list,
+        description="Optional multi-part offline fallback polylines in [lat, lon] order",
+    )
 
-    @field_validator("bbox")
+    @field_validator("bbox", "refine_bbox")
     @classmethod
     def check_bbox(cls, v: tuple[float, float, float, float] | None) -> tuple[float, float, float, float] | None:
         if v is None:
@@ -139,6 +163,11 @@ class OsmFetchSpec(BaseModel):
     @classmethod
     def check_fallback_coords(cls, v: list[tuple[float, float]]) -> list[tuple[float, float]]:
         return [_validate_lat_lon_pair(p) for p in v]
+
+    @field_validator("fallback_lines")
+    @classmethod
+    def check_fallback_lines(cls, v: list[list[tuple[float, float]]]) -> list[list[tuple[float, float]]]:
+        return [[_validate_lat_lon_pair(p) for p in ln] for ln in v]
 
 
 class ProceduralGeometrySpec(BaseModel):

@@ -124,3 +124,79 @@ def test_kml_procedural_osm_fallback_dual_stroke_and_preview(tmp_path: Path) -> 
     assert "leaflet@1.9.4" in html_text
     assert "KML Suite Test" in html_text
     assert "Fort" in html_text
+
+
+def test_merge_single_linestring_and_country_border_helpers(tmp_path: Path) -> None:
+    import json
+    from shapely.geometry import LineString
+    from geo_shorts.kml.gis_fetch import (
+        _merge_and_clip_shapely,
+        _query_country_border,
+        _splice_ring_with_line,
+        fetch_osm_layer,
+    )
+    from geo_shorts.schema import OsmFetchSpec
+
+    # Regression: unary_union of one LineString must not crash Shapely linemerge
+    single = LineString([(-74.0, 45.01), (-73.35, 45.011), (-72.5, 45.012)])
+    lines, polys = _merge_and_clip_shapely([single], [], (44.99, -74.0, 45.03, -72.5))
+    assert len(lines) == 1 and len(polys) == 0
+    assert len(lines[0]) == 3
+
+    # Ring splice across wrapped ring start index
+    ring = [
+        (45.004, -74.0),
+        (45.005, -73.5),
+        (45.006, -73.0),
+        (44.0, -72.0),
+        (43.0, -75.0),
+        (45.003, -74.2),
+        (45.004, -74.0),
+    ]
+    highres = [(45.011, -74.0), (45.011, -73.5), (45.012, -73.0)]
+    spliced = _splice_ring_with_line(ring, highres, (44.99, -74.1, 45.03, -72.9))
+    assert spliced[0] == spliced[-1]
+    assert (45.011, -73.5) in spliced
+    assert (45.005, -73.5) not in spliced
+
+    # Country lookup prioritizes ADMIN over SOVEREIGNT (e.g. Territories vs United States of America)
+    fake_ne = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"ADMIN": "Puerto Rico", "SOVEREIGNT": "United States of America"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-67.0, 18.0], [-66.0, 18.0], [-66.0, 18.5], [-67.0, 18.0]]],
+                },
+            },
+            {
+                "type": "Feature",
+                "properties": {"ADMIN": "United States of America", "SOVEREIGNT": "United States of America"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-120.0, 35.0], [-75.0, 35.0], [-75.0, 48.0], [-120.0, 35.0]]],
+                },
+            },
+        ],
+    }
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    (cache_dir / "ne_50m_admin_0_countries.geojson").write_text(json.dumps(fake_ne), encoding="utf-8")
+
+    spec = OsmFetchSpec(
+        query_type="country_border",
+        name="United States of America",
+        as_outline=True,
+        fallback_coords=[(35.0, -120.0), (35.0, -75.0)],
+        fallback_lines=[[(60.0, -160.0), (65.0, -141.0), (60.0, -160.0)]],
+    )
+    out_lines, out_polys = _query_country_border(spec, cache_dir)
+    assert len(out_lines) == 1 and out_polys == []
+    assert any(lat > 40.0 for lat, _lon in out_lines[0])
+
+    # Offline fallback_lines combines primary fallback_coords + fallback_lines
+    offline_geom = fetch_osm_layer("usa", "USA", spec, tmp_path / "empty_cache", offline=True)
+    assert len(offline_geom.lines) == 2
+

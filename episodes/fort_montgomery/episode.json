@@ -47,25 +47,120 @@
     ]
   },
   "kml_layers": {
+    "canada_whole_border": {
+      "name": "Whole Canada Border (Red)",
+      "description": "Full landmass coastlines and international boundaries of Canada in red, OSM-refined along the 45th parallel NY-VT-Quebec corridor.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "country_border",
+        "name": "Canada",
+        "as_outline": true,
+        "refine_bbox": [44.99, -74.665, 45.03, -71.505],
+        "refine_osm_id": 1428125,
+        "refine_osm_type": "relation",
+        "fallback_geometry_type": "polyline",
+        "fallback_coords": [
+          [55.888, -130.025], [60.3, -141.002], [69.651, -141.002], [70.574, -127.991],
+          [69.798, -121.742], [67.993, -110.074], [68.92, -106.164], [71.987, -94.611],
+          [67.177, -87.359], [69.845, -85.507], [65.339, -87.453], [64.147, -93.696],
+          [59.069, -94.957], [55.079, -85.365], [52.224, -81.828], [56.5, -76.53],
+          [62.282, -78.133], [61.011, -69.472], [58.431, -66.002], [60.268, -64.499],
+          [54.591, -57.404], [52.19, -55.673], [50.212, -66.496], [46.796, -71.268],
+          [43.629, -76.82], [41.675, -82.69], [45.347, -82.551], [48.303, -88.378],
+          [48.058, -91.518], [49.37, -95.155], [48.98, -123.077], [51.703, -126.691],
+          [54.421, -130.43], [55.888, -130.025]
+        ],
+        "fallback_lines": [
+          [
+            [45.001, -74.66], [45.011, -73.351], [45.013, -71.505], [45.271, -70.865],
+            [47.463, -69.243], [47.083, -67.807], [44.828, -66.987], [43.52, -65.5],
+            [45.6, -61.03], [49.27, -64.5], [47.4, -70.4], [45.5, -73.5], [45.001, -74.66]
+          ]
+        ]
+      },
+      "style": {
+        "line_color": "#FF3B30",
+        "line_opacity": 0.96,
+        "line_width": 5.2,
+        "glow_enabled": true,
+        "glow_color": "#0B101B",
+        "glow_opacity": 0.55,
+        "glow_width_multiplier": 1.8
+      }
+    },
+    "usa_whole_border": {
+      "name": "Whole USA Border (Blue)",
+      "description": "Full landmass coastlines and international boundaries of the United States in blue, OSM-refined along the 45th parallel NY-VT-Quebec corridor.",
+      "source": "osm_fetch",
+      "osm": {
+        "query_type": "country_border",
+        "name": "United States of America",
+        "as_outline": true,
+        "refine_bbox": [44.99, -74.665, 45.03, -71.505],
+        "refine_osm_id": 1428125,
+        "refine_osm_type": "relation",
+        "fallback_geometry_type": "polyline",
+        "fallback_coords": [
+          [45.001, -74.66], [45.011, -73.351], [45.013, -71.505], [45.271, -70.865],
+          [47.463, -69.243], [47.083, -67.807], [44.828, -66.987], [42.331, -71.046],
+          [39.002, -74.794], [35.819, -75.534], [32.448, -80.803], [25.23, -80.485],
+          [29.926, -83.694], [29.203, -89.016], [29.702, -95.023], [25.871, -97.358],
+          [29.743, -101.38], [31.768, -106.445], [32.533, -117.128], [37.989, -122.999],
+          [40.252, -124.324], [48.38, -124.71], [48.993, -122.789], [49.37, -95.155],
+          [48.058, -91.518], [48.303, -88.378], [45.347, -82.551], [41.675, -82.69],
+          [45.001, -74.66]
+        ],
+        "fallback_lines": [
+          [
+            [55.888, -130.025], [59.419, -135.364], [61.136, -146.384], [54.839, -163.335],
+            [61.651, -166.168], [65.658, -168.088], [71.408, -156.47], [69.651, -141.002],
+            [60.3, -141.002], [55.888, -130.025]
+          ]
+        ]
+      },
+      "style": {
+        "line_color": "#2979FF",
+        "line_opacity": 0.96,
+        "line_width": 3.0,
+        "glow_enabled": true,
+        "glow_color": "#091422",
+        "glow_opacity": 0.35,
+        "glow_width_multiplier": 1.5
+      }
+    },
     "us_canada_border_real": {
-      "name": "Actual US-Canada Border (1842 Treaty / Collins-Valentine Line)",
-      "description": "Real international boundary fetched from OpenStreetMap curving ~0.75 miles north of the true 45th parallel across Rouses Point and Lake Champlain.",
+      "name": "Actual Shifted US-Canada Border (The Blunder Line)",
+      "description": "Extended ~250 km real international boundary from OpenStreetMap (St. Lawrence River across Lake Champlain to Hall's Stream), shifted north of the intended 45th parallel.",
       "source": "osm_fetch",
       "osm": {
         "query_type": "international_border",
+        "osm_id": 1428125,
+        "osm_type": "relation",
         "admin_level": 2,
-        "bbox": [44.995, -73.42, 45.025, -73.28],
+        "bbox": [44.985, -74.66, 45.030, -71.505],
         "simplify_tolerance_m": 0.0,
         "fallback_geometry_type": "polyline",
         "fallback_coords": [
-          [45.00974, -73.41062],
-          [45.01012, -73.38800],
+          [44.99944, -74.66],
+          [44.9976, -74.48605],
+          [44.99217, -74.24317],
+          [44.99729, -73.98278],
+          [45.00318, -73.70547],
+          [45.00511, -73.5802],
+          [45.00888, -73.45107],
           [45.01035, -73.36946],
           [45.01058, -73.35136],
           [45.01072, -73.34317],
-          [45.01084, -73.33528],
-          [45.01140, -73.30500],
-          [45.01215, -73.28000]
+          [45.0116, -73.29608],
+          [45.01548, -73.08468],
+          [45.01533, -72.9197],
+          [45.01548, -72.69166],
+          [45.00883, -72.47902],
+          [45.00422, -72.28091],
+          [45.00585, -72.08752],
+          [45.00973, -71.82903],
+          [45.01206, -71.65359],
+          [45.01340, -71.505]
         ]
       },
       "style": {
@@ -80,19 +175,19 @@
     },
     "true_45th_parallel": {
       "name": "True 45.0000° N Parallel (Original Intended Border)",
-      "description": "Exact mathematical 45th parallel of north latitude showing where the border was legally supposed to run before the surveying error.",
+      "description": "Extended ~250 km exact mathematical 45th parallel of north latitude showing where the border was legally intended to run before the surveying error.",
       "source": "procedural",
       "procedural": {
         "kind": "parallel",
         "lat": 45.0,
-        "lon_min": -73.42,
-        "lon_max": -73.28,
-        "sample_points": 80
+        "lon_min": -74.66,
+        "lon_max": -71.505,
+        "sample_points": 400
       },
       "style": {
-        "line_color": "#FFD60A",
+        "line_color": "#22C55E",
         "line_opacity": 0.98,
-        "line_width": 4.0,
+        "line_width": 4.2,
         "glow_enabled": true,
         "glow_color": "#0B101B",
         "glow_opacity": 0.72,
@@ -100,23 +195,23 @@
       }
     },
     "blunder_gap_zone": {
-      "name": "The 0.75-Mile Surveying Blunder Strip",
-      "description": "Shaded territory strip between the true 45th parallel and the shifted real US-Canada border that put Fort Blunder inside Canada until 1842.",
+      "name": "The Surveying Blunder Strip (North of 45th Parallel)",
+      "description": "Extended territory strip between the green intended 45th parallel and the red shifted real US-Canada border that placed Fort Blunder inside Canada until 1842.",
       "source": "procedural",
       "procedural": {
         "kind": "gap_polygon",
         "top_layer_id": "us_canada_border_real",
         "bottom_layer_id": "true_45th_parallel",
-        "lon_min": -73.405,
-        "lon_max": -73.295
+        "lon_min": -73.90,
+        "lon_max": -71.51
       },
       "style": {
-        "line_color": "#FF9F0A",
+        "line_color": "#FF3B30",
         "line_opacity": 0.65,
         "line_width": 2.0,
         "glow_enabled": false,
         "fill_color": "#FF3B30",
-        "fill_opacity": 0.24
+        "fill_opacity": 0.22
       }
     },
     "fort_montgomery_footprint": {
@@ -226,6 +321,8 @@
       "mood": "crisp_documentary",
       "transition_in": "cut",
       "active_kml_layers": [
+        "canada_whole_border",
+        "usa_whole_border",
         "us_canada_border_real",
         "fort_focus_ring"
       ],
@@ -337,7 +434,16 @@
       ],
       "camera_module": "border_trace",
       "camera_params": {
-        "kml_layer_id": "us_canada_border_real",
+        "waypoints": [
+          [45.00974, -73.41062],
+          [45.01012, -73.38800],
+          [45.01035, -73.36946],
+          [45.01058, -73.35136],
+          [45.01072, -73.34317],
+          [45.01084, -73.33528],
+          [45.01140, -73.30500],
+          [45.01215, -73.28000]
+        ],
         "target_elevation_m": 34.0,
         "start_altitude_m": 1500.0,
         "end_altitude_m": 950.0,

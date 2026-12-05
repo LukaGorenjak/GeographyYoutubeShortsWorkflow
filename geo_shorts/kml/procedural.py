@@ -131,8 +131,26 @@ def generate_procedural_layer(
         def clip_lon_window(pts: list[tuple[float, float]]) -> list[tuple[float, float]]:
             if lon_hi <= lon_lo:
                 return pts
-            clipped = [p for p in pts if lon_lo - 1e-6 <= p[1] <= lon_hi + 1e-6]
-            return clipped if len(clipped) >= 2 else pts
+            out: list[tuple[float, float]] = []
+            for idx in range(len(pts) - 1):
+                y0, x0 = pts[idx]
+                y1, x1 = pts[idx + 1]
+                dx = x1 - x0
+                if abs(dx) < 1e-12:
+                    if lon_lo - 1e-6 <= x0 <= lon_hi + 1e-6:
+                        out.append((y0, x0))
+                        out.append((y1, x1))
+                    continue
+                t0, t1 = (lon_lo - x0) / dx, (lon_hi - x0) / dx
+                lo_t, hi_t = max(0.0, min(t0, t1)), min(1.0, max(t0, t1))
+                if hi_t >= lo_t - 1e-9:
+                    p_a = (y0 + (y1 - y0) * lo_t, x0 + dx * lo_t)
+                    p_b = (y0 + (y1 - y0) * hi_t, x0 + dx * hi_t)
+                    if not out or out[-1] != p_a:
+                        out.append(p_a)
+                    if p_b != out[-1]:
+                        out.append(p_b)
+            return out if len(out) >= 2 else pts
 
         top_clip = clip_lon_window(top_ordered)
         bot_clip = clip_lon_window(bot_ordered)

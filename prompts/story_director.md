@@ -86,13 +86,15 @@ Check my input at the bottom of this prompt:
 ```
 
 ## `kml_layers.<id>.osm` (when `source: "osm_fetch"`)
-- `query_type`: `"international_border" | "admin_boundary" | "waterway" | "landmark_polygon" | "nominatim" | "overpass_raw"`
-- `osm_id` (optional int), `osm_type` (`"way" | "relation" | "node"`), `name` (optional str)
+- `query_type`: `"international_border" | "country_border" | "admin_boundary" | "waterway" | "landmark_polygon" | "nominatim" | "overpass_raw"`
+- `osm_id` (optional int), `osm_type` (`"way" | "relation" | "node"`), `name` (optional str — use full country name for `country_border`, e.g. `"United States of America"`, `"Canada"`)
 - `bbox`: `[south_lat, west_lon, north_lat, east_lon]`
 - `admin_level` (optional int, `2` for international border, `4` for state/province)
+- `as_outline` (default `false` — set `true` for line-only country boundary outlines)
+- `refine_bbox` / `refine_osm_id` (optional corridor refinement splicing exact OSM border geometry into Natural Earth country outlines)
 - `simplify_tolerance_m` (default `0.0`), `smooth_iterations` (default `0`)
 - `fallback_geometry_type`: `"polyline" | "polygon"`
-- `fallback_coords`: `[[lat, lon], ...]` *(ALWAYS include accurate fallback coordinates!)*
+- `fallback_coords`: `[[lat, lon], ...]` *(ALWAYS include accurate fallback coordinates! Optional `fallback_lines` for multi-part fallbacks.)*
 
 ## `kml_layers.<id>.procedural` (when `source: "procedural"`)
 - `kind`:

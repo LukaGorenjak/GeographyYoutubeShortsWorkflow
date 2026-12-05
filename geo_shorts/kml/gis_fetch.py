@@ -28,6 +28,10 @@ NATURAL_EARTH_BORDERS_URL = (
     "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
     "ne_10m_admin_0_boundary_lines_land.geojson"
 )
+NATURAL_EARTH_COUNTRIES_50M_URL = (
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+    "ne_50m_admin_0_countries.geojson"
+)
 
 
 @dataclass
@@ -87,7 +91,7 @@ def _meters_to_deg(meters: float, ref_lat: float = 45.0) -> float:
 
 
 def _cache_key(spec: OsmFetchSpec) -> str:
-    payload = spec.model_dump_json(exclude={"fallback_coords", "fallback_geometry_type"})
+    payload = spec.model_dump_json(exclude={"fallback_coords", "fallback_lines", "fallback_geometry_type"})
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:20]
 
 
@@ -120,6 +124,19 @@ def _extract_lines_and_polys_from_geojson(
     return lines, polys
 
 
+def _collect_linestrings(geom: Any) -> list[LineString]:
+    if geom.is_empty:
+        return []
+    if isinstance(geom, LineString):
+        return [geom]
+    if hasattr(geom, "geoms"):
+        out: list[LineString] = []
+        for sub in geom.geoms:
+            out.extend(_collect_linestrings(sub))
+        return out
+    return []
+
+
 def _merge_and_clip_shapely(
     raw_lines: list[LineString],
     raw_polys: list[Polygon],
@@ -146,16 +163,14 @@ def _merge_and_clip_shapely(
             out_polys.append([(float(y), float(x)) for x, y in p.exterior.coords])
 
     if raw_lines:
-        merged_lines = linemerge(unary_union(raw_lines))
+        unioned = unary_union(raw_lines)
+        if isinstance(unioned, LineString):
+            merged_lines: Any = unioned
+        else:
+            merged_lines = linemerge(_collect_linestrings(unioned))
         if clip_box is not None:
             merged_lines = merged_lines.intersection(clip_box)
-        lines_iter: list[LineString] = []
-        if isinstance(merged_lines, LineString):
-            lines_iter = [merged_lines]
-        elif isinstance(merged_lines, MultiLineString):
-            lines_iter = list(merged_lines.geoms)
-        elif hasattr(merged_lines, "geoms"):
-            lines_iter = [g for g in merged_lines.geoms if isinstance(g, LineString)]
+        lines_iter = _collect_linestrings(merged_lines)
         lines_iter.sort(key=lambda ls: ls.length, reverse=True)
         for ls in lines_iter:
             if ls.is_empty or len(ls.coords) < 2:
@@ -252,31 +267,30 @@ def _parse_overpass_elements(
     return _merge_and_clip_shapely(raw_lines, raw_polys, spec.bbox)
 
 
-def _query_nominatim(
-    spec: OsmFetchSpec, timeout_sec: float = 12.0
-) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
+def _lookup_nominatim_geojson(
+    osm_id: int,
+    osm_type: str,
+    cache_dir: Path | None = None,
+    timeout_sec: float = 25.0,
+) -> dict[str, Any] | None:
+    """Lookup full-resolution GeoJSON for an OSM entity via Nominatim with optional disk cache."""
+    prefix = {"node": "N", "way": "W", "relation": "R"}[osm_type]
+    cache_path = cache_dir / f"nominatim_{prefix}{osm_id}.json" if cache_dir is not None else None
+    if cache_path is not None and cache_path.is_file():
+        return json.loads(cache_path.read_text(encoding="utf-8"))
+
     headers = {"User-Agent": USER_AGENT}
-    if spec.osm_id is not None and spec.osm_type is not None:
-        prefix = {"node": "N", "way": "W", "relation": "R"}[spec.osm_type]
-        resp = requests.get(
-            NOMINATIM_LOOKUP_URL,
-            params={"osm_ids": f"{prefix}{spec.osm_id}", "format": "jsonv2", "polygon_geojson": 1},
-            headers=headers,
-            timeout=timeout_sec,
-        )
-    else:
-        params: dict[str, Any] = {
-            "q": spec.name or "",
+    resp = requests.get(
+        NOMINATIM_LOOKUP_URL,
+        params={
+            "osm_ids": f"{prefix}{osm_id}",
             "format": "jsonv2",
             "polygon_geojson": 1,
-            "limit": 3,
-        }
-        if spec.bbox is not None:
-            s, w, n, e = spec.bbox
-            params["viewbox"] = f"{w},{n},{e},{s}"
-            params["bounded"] = 1
-        resp = requests.get(NOMINATIM_SEARCH_URL, params=params, headers=headers, timeout=timeout_sec)
-
+            "polygon_threshold": 0.0,
+        },
+        headers=headers,
+        timeout=timeout_sec,
+    )
     resp.raise_for_status()
     items = resp.json()
     for item in items:
@@ -288,8 +302,68 @@ def _query_nominatim(
             "MultiLineString",
             "GeometryCollection",
         }:
-            return _extract_lines_and_polys_from_geojson(gj)
-    return [], []
+            if cache_path is not None:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(json.dumps(gj), encoding="utf-8")
+            return gj
+    return None
+
+
+def _query_nominatim(
+    spec: OsmFetchSpec,
+    cache_dir: Path | None = None,
+    timeout_sec: float = 25.0,
+) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
+    gj: dict[str, Any] | None = None
+    if spec.osm_id is not None and spec.osm_type is not None:
+        gj = _lookup_nominatim_geojson(
+            osm_id=spec.osm_id,
+            osm_type=spec.osm_type,
+            cache_dir=cache_dir,
+            timeout_sec=timeout_sec,
+        )
+    else:
+        headers = {"User-Agent": USER_AGENT}
+        params: dict[str, Any] = {
+            "q": spec.name or "",
+            "format": "jsonv2",
+            "polygon_geojson": 1,
+            "polygon_threshold": 0.0,
+            "limit": 3,
+        }
+        if spec.bbox is not None:
+            s, w, n, e = spec.bbox
+            params["viewbox"] = f"{w},{n},{e},{s}"
+            params["bounded"] = 1
+        resp = requests.get(NOMINATIM_SEARCH_URL, params=params, headers=headers, timeout=timeout_sec)
+        resp.raise_for_status()
+        for item in resp.json():
+            cand = item.get("geojson")
+            if cand and cand.get("type") in {
+                "Polygon",
+                "MultiPolygon",
+                "LineString",
+                "MultiLineString",
+                "GeometryCollection",
+            }:
+                gj = cand
+                break
+
+    if gj is None:
+        return [], []
+
+    if spec.query_type == "international_border" and spec.bbox is not None:
+        geom = shape(gj).boundary
+        s, w, n, e = spec.bbox
+        seg = geom.intersection(box(w, s, e, n))
+        raw_lines = _collect_linestrings(seg)
+        return _merge_and_clip_shapely(raw_lines, [], spec.bbox)
+
+    lines, polys = _extract_lines_and_polys_from_geojson(gj)
+    if spec.as_outline and polys:
+        lines.extend(polys)
+        polys = []
+    return lines, polys
 
 
 def _query_overpass(
@@ -316,14 +390,14 @@ def _query_osm_api_v06(
 ) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
     """Query official OSM v0.6 REST API (`map.json` or `way/<id>/full.json`) as a fast Overpass alternative."""
     headers = {"User-Agent": USER_AGENT}
-    if spec.osm_id is not None and spec.osm_type in ("way", "relation"):
+    if spec.osm_id is not None and (spec.osm_type == "way" or (spec.osm_type == "relation" and spec.bbox is None)):
         url = f"{OSM_API_BASE_URL}/{spec.osm_type}/{spec.osm_id}/full.json"
         resp = requests.get(url, headers=headers, timeout=timeout_sec)
         resp.raise_for_status()
         data = resp.json()
     elif spec.bbox is not None:
         s, w, n, e = spec.bbox
-        # OSM 0.6 map API caps bbox area at 0.25 sq degrees
+        # OSM 0.6 map API caps bbox area at 0.25 sq degrees and 50k nodes
         if (n - s) * (e - w) > 0.24:
             return [], []
         resp = requests.get(
@@ -425,6 +499,136 @@ def _query_natural_earth_borders(
     return _merge_and_clip_shapely(raw_lines, [], spec.bbox)
 
 
+def _splice_ring_with_line(
+    ring_latlon: list[tuple[float, float]],
+    highres_latlon: list[tuple[float, float]],
+    refine_bbox: tuple[float, float, float, float],
+) -> list[tuple[float, float]]:
+    """Replace a coarse contiguous boundary run inside `refine_bbox` with exact OSM coordinates."""
+    if len(ring_latlon) < 4 or len(highres_latlon) < 2:
+        return ring_latlon
+    s, w, n, e = refine_bbox
+    pts = list(ring_latlon[:-1] if ring_latlon[0] == ring_latlon[-1] else ring_latlon)
+
+    def _inside(p: tuple[float, float]) -> bool:
+        return s <= p[0] <= n and w <= p[1] <= e
+
+    outside_idx = next((i for i, p in enumerate(pts) if not _inside(p)), None)
+    if outside_idx is None:
+        return ring_latlon
+    pts = pts[outside_idx:] + pts[:outside_idx]
+
+    hits = [i for i, p in enumerate(pts) if _inside(p)]
+    if len(hits) < 3 or hits != list(range(hits[0], hits[-1] + 1)):
+        return ring_latlon
+
+    i0, i1 = hits[0], hits[-1]
+    entry_pt = pts[i0 - 1]
+    exit_pt = pts[(i1 + 1) % len(pts)]
+
+    hl = list(highres_latlon)
+    d_fwd = math.hypot(entry_pt[0] - hl[0][0], entry_pt[1] - hl[0][1]) + math.hypot(
+        hl[-1][0] - exit_pt[0], hl[-1][1] - exit_pt[1]
+    )
+    d_rev = math.hypot(entry_pt[0] - hl[-1][0], entry_pt[1] - hl[-1][1]) + math.hypot(
+        hl[0][0] - exit_pt[0], hl[0][1] - exit_pt[1]
+    )
+    if d_rev < d_fwd:
+        hl.reverse()
+
+    new_pts = pts[:i0] + hl + pts[i1 + 1 :]
+    new_pts.append(new_pts[0])
+    return new_pts
+
+
+def _query_country_border(
+    spec: OsmFetchSpec,
+    cache_dir: Path,
+    timeout_sec: float = 20.0,
+) -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
+    """Fetch Natural Earth 50m whole-country coastline & land borders, with optional OSM corridor splice."""
+    if not spec.name:
+        return [], []
+    ne_cache = cache_dir / "ne_50m_admin_0_countries.geojson"
+    if not ne_cache.is_file():
+        resp = requests.get(
+            NATURAL_EARTH_COUNTRIES_50M_URL,
+            headers={"User-Agent": USER_AGENT},
+            timeout=timeout_sec,
+        )
+        resp.raise_for_status()
+        ne_cache.write_bytes(resp.content)
+
+    gj = json.loads(ne_cache.read_text(encoding="utf-8"))
+    target = spec.name.strip().lower()
+    matched_geom = None
+    primary_keys = ("ADMIN", "NAME", "NAME_EN", "NAME_LONG", "ISO_A2", "ADM0_A3")
+    for keys in (primary_keys, ("SOVEREIGNT",)):
+        for feat in gj.get("features", []):
+            props = feat.get("properties", {})
+            candidates = [str(props.get(k, "")).strip().lower() for k in keys if props.get(k)]
+            if target in candidates:
+                matched_geom = shape(feat["geometry"])
+                break
+        if matched_geom is not None:
+            break
+
+    if matched_geom is None:
+        return [], []
+
+    polys: list[Polygon] = (
+        [matched_geom]
+        if isinstance(matched_geom, Polygon)
+        else [g for g in matched_geom.geoms if isinstance(g, Polygon)]
+        if hasattr(matched_geom, "geoms")
+        else []
+    )
+    if spec.min_polygon_area_deg2 > 0.0:
+        polys = [p for p in polys if p.area >= spec.min_polygon_area_deg2]
+    polys.sort(key=lambda p: p.area, reverse=True)
+
+    highres_latlon: list[tuple[float, float]] = []
+    if spec.refine_bbox is not None and spec.refine_osm_id is not None:
+        try:
+            ref_gj = _lookup_nominatim_geojson(
+                osm_id=spec.refine_osm_id,
+                osm_type=spec.refine_osm_type or "relation",
+                cache_dir=cache_dir,
+                timeout_sec=timeout_sec,
+            )
+            if ref_gj is not None:
+                s, w, n, e = spec.refine_bbox
+                seg = shape(ref_gj).boundary.intersection(box(w, s, e, n))
+                ls_list = _collect_linestrings(seg)
+                if ls_list:
+                    merged = ls_list[0] if len(ls_list) == 1 else linemerge(ls_list)
+                    longest = (
+                        merged
+                        if isinstance(merged, LineString)
+                        else max(merged.geoms, key=lambda ls: ls.length)
+                    )
+                    highres_latlon = [(float(y), float(x)) for x, y in longest.coords]
+        except Exception:
+            highres_latlon = []
+
+    if spec.bbox is not None:
+        lines, out_polys = _merge_and_clip_shapely([], polys, spec.bbox)
+        if spec.as_outline:
+            return lines + out_polys, []
+        return lines, out_polys
+
+    out_rings: list[list[tuple[float, float]]] = []
+    for p in polys:
+        ring = [(float(y), float(x)) for x, y in p.exterior.coords]
+        if highres_latlon and spec.refine_bbox is not None:
+            ring = _splice_ring_with_line(ring, highres_latlon, spec.refine_bbox)
+        out_rings.append(ring)
+
+    if spec.as_outline:
+        return out_rings, []
+    return [], out_rings
+
+
 def _postprocess_geometry(
     lines: list[list[tuple[float, float]]],
     polys: list[list[tuple[float, float]]],
@@ -499,12 +703,24 @@ def fetch_osm_layer(
 
         # Strategy chain ordered for reliability and precision
         attempts: list[tuple[str, Any]] = []
-        if spec.query_type == "nominatim" or (
+        if spec.query_type == "country_border":
+            attempts.append(
+                ("natural_earth_50m", lambda: _query_country_border(spec, cache_dir))
+            )
+            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec, cache_dir=cache_dir)))
+        elif spec.query_type == "nominatim" or (
             spec.query_type == "landmark_polygon" and (spec.osm_id is not None or spec.name)
         ):
-            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec)))
+            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec, cache_dir=cache_dir)))
             attempts.append(("osm_api_v06", lambda: _query_osm_api_v06(spec)))
             attempts.append(("osm_overpass", lambda: _query_overpass(spec)))
+        elif spec.query_type == "international_border" and spec.osm_id is not None:
+            attempts.append(("osm_nominatim", lambda: _query_nominatim(spec, cache_dir=cache_dir)))
+            attempts.append(("osm_api_v06", lambda: _query_osm_api_v06(spec)))
+            attempts.append(("osm_overpass", lambda: _query_overpass(spec)))
+            attempts.append(
+                ("natural_earth_10m", lambda: _query_natural_earth_borders(spec, cache_dir))
+            )
         else:
             attempts.append(("osm_api_v06", lambda: _query_osm_api_v06(spec)))
             attempts.append(("osm_overpass", lambda: _query_overpass(spec)))
@@ -543,14 +759,18 @@ def fetch_osm_layer(
         )
 
     # Graceful inline coordinate fallback
-    if spec.fallback_coords:
-        pts = list(spec.fallback_coords)
-        if spec.fallback_geometry_type == "polygon":
-            if pts[0] != pts[-1]:
-                pts.append(pts[0])
-            lines, polys = _postprocess_geometry([], [pts], spec)
-        else:
-            lines, polys = _postprocess_geometry([pts], [], spec)
+    if spec.fallback_coords or spec.fallback_lines:
+        raw_fb_lines: list[list[tuple[float, float]]] = [list(ln) for ln in spec.fallback_lines if len(ln) >= 2]
+        raw_fb_polys: list[list[tuple[float, float]]] = []
+        if spec.fallback_coords:
+            pts = list(spec.fallback_coords)
+            if spec.fallback_geometry_type == "polygon" and not spec.as_outline:
+                if pts[0] != pts[-1]:
+                    pts.append(pts[0])
+                raw_fb_polys.append(pts)
+            else:
+                raw_fb_lines.insert(0, pts)
+        lines, polys = _postprocess_geometry(raw_fb_lines, raw_fb_polys, spec)
         return ResolvedGeometry(
             layer_id=layer_id,
             name=name,

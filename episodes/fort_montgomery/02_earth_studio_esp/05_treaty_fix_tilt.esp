@@ -3525,7 +3525,7 @@
               "fillOpacity": "00",
               "fillVisible": "",
               "outlineVisible": "",
-              "lineColor": "ffd60a",
+              "lineColor": "22c55e",
               "lineOpacity": "ff",
               "lineWidth": 4
             },
@@ -3538,10 +3538,10 @@
             "name": "blunder_gap_zone.kml",
             "style": {
               "fillColor": "ff3b30",
-              "fillOpacity": "3d",
+              "fillOpacity": "38",
               "fillVisible": "",
               "outlineVisible": "",
-              "lineColor": "ff9f0a",
+              "lineColor": "ff3b30",
               "lineOpacity": "ff",
               "lineWidth": 2
             },

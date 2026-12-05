@@ -31,15 +31,18 @@ def generate_preview_map(
 ) -> Path:
     """Write a zero-server self-contained `preview_map.html` plotting KMLs, camera paths, and Track Points."""
     layers_payload: list[dict[str, Any]] = []
-    all_points: list[tuple[float, float]] = []
+    local_layer_points: list[tuple[float, float]] = []
 
     for layer_id, geom in resolved_layers.items():
         spec = manifest.kml_layers[layer_id]
         st = spec.style
-        for ln in geom.lines:
-            all_points.extend(ln)
-        for pl in geom.polygons:
-            all_points.extend(pl)
+        layer_pts = [pt for ln in geom.lines for pt in ln] + [pt for pl in geom.polygons for pt in pl]
+        is_country = spec.osm is not None and spec.osm.query_type == "country_border"
+        if not is_country and layer_pts:
+            span_lon = max(p[1] for p in layer_pts) - min(p[1] for p in layer_pts)
+            span_lat = max(p[0] for p in layer_pts) - min(p[0] for p in layer_pts)
+            if span_lon <= 1.0 and span_lat <= 1.0:
+                local_layer_points.extend(layer_pts)
         layers_payload.append(
             {
                 "id": layer_id,
@@ -51,6 +54,7 @@ def generate_preview_map(
                 "glow_enabled": st.glow_enabled,
                 "glow_color": st.glow_color,
                 "glow_opacity": st.glow_opacity,
+                "glow_width_multiplier": st.glow_width_multiplier,
                 "fill_color": st.fill_color,
                 "fill_opacity": st.fill_opacity,
                 "lines": geom.lines,
@@ -59,12 +63,15 @@ def generate_preview_map(
         )
 
     scenes_payload: list[dict[str, Any]] = []
+    focus_points: list[tuple[float, float]] = list(local_layer_points)
+    all_camera_points: list[tuple[float, float]] = []
     for idx, (scene, track) in enumerate(zip(manifest.scenes, tracks), start=1):
         cam_pts = [[kf.lat, kf.lon] for kf in track.keyframes]
-        # Focus bounds on low/medium-altitude scenes and target points so orbital dives don't blow out zoom
-        all_points.append((track.target_lat, track.target_lon))
+        all_camera_points.extend((kf.lat, kf.lon) for kf in track.keyframes)
+        # Focus bounds on low/medium-altitude targets & track points so continental borders/dives don't blow out zoom
+        focus_points.append((track.target_lat, track.target_lon))
         for tp in scene.track_points:
-            all_points.append((tp.lat, tp.lon))
+            focus_points.append((tp.lat, tp.lon))
         scenes_payload.append(
             {
                 "index": idx,
@@ -94,14 +101,24 @@ def generate_preview_map(
             }
         )
 
-    if all_points:
-        lats = [p[0] for p in all_points]
-        lons = [p[1] for p in all_points]
+    if focus_points:
+        lats = [p[0] for p in focus_points]
+        lons = [p[1] for p in focus_points]
         center = [sum(lats) / len(lats), sum(lons) / len(lons)]
         bounds = [[min(lats), min(lons)], [max(lats), max(lons)]]
     else:
         center = [45.0, -73.35]
         bounds = [[44.99, -73.38], [45.02, -73.32]]
+
+    all_path_pts = focus_points + all_camera_points
+    path_bounds = (
+        [
+            [min(p[0] for p in all_path_pts), min(p[1] for p in all_path_pts)],
+            [max(p[0] for p in all_path_pts), max(p[1] for p in all_path_pts)],
+        ]
+        if all_path_pts
+        else bounds
+    )
 
     payload_json = json.dumps(
         {
@@ -111,6 +128,7 @@ def generate_preview_map(
             "total_duration_sec": manifest.total_duration_sec,
             "center": center,
             "bounds": bounds,
+            "path_bounds": path_bounds,
             "layers": layers_payload,
             "scenes": scenes_payload,
         }
@@ -229,7 +247,7 @@ def generate_preview_map(
       layer.polygons.forEach((ring) => {{
         if (layer.glow_enabled) {{
           L.polyline(ring, {{
-            color: layer.glow_color, opacity: layer.glow_opacity, weight: layer.line_width * 2.2
+            color: layer.glow_color, opacity: layer.glow_opacity, weight: layer.line_width * (layer.glow_width_multiplier || 2.2)
           }}).addTo(grp);
         }}
         L.polygon(ring, {{
@@ -244,7 +262,7 @@ def generate_preview_map(
       layer.lines.forEach((pts) => {{
         if (layer.glow_enabled) {{
           L.polyline(pts, {{
-            color: layer.glow_color, opacity: layer.glow_opacity, weight: layer.line_width * 2.2
+            color: layer.glow_color, opacity: layer.glow_opacity, weight: layer.line_width * (layer.glow_width_multiplier || 2.2)
           }}).addTo(grp);
         }}
         L.polyline(pts, {{
@@ -341,7 +359,7 @@ def generate_preview_map(
     document.getElementById("btn-all-scenes").addEventListener("click", () => {{
       document.querySelectorAll(".scene-btn").forEach((b) => b.classList.remove("active"));
       sceneGroups.forEach((entry) => entry.sg.addTo(map));
-      fitStoryBounds();
+      map.fitBounds(DATA.path_bounds || DATA.bounds, {{ padding: [45, 45], maxZoom: 15 }});
     }});
     fitStoryBounds();
   </script>

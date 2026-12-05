@@ -24,7 +24,7 @@
 - **Voiceover (`A1`):** In 1816, America built a massive stone fortress to guard against Canada—accidentally on the Canadian side of the border.
 - **Camera Module & Mood:** `fly_to` · `crisp_documentary` (Total `.esp` frames: `180` incl. `15f` head/tail handles; active beat frames `15–165`)
 - **Earth Studio Project:** `02_earth_studio_esp/01_hook_dive.esp` *(or drag-and-drop `02_earth_studio_esp/01_hook_dive.esb`)*
-- **Active KML Layers:** `us_canada_border_real`, `fort_focus_ring` (combined: `03_kml_layers/scenes/01_hook_dive.kml`)
+- **Active KML Layers:** `canada_whole_border`, `usa_whole_border`, `us_canada_border_real`, `fort_focus_ring` (combined: `03_kml_layers/scenes/01_hook_dive.kml`)
 - **3D Track Points (`V4` Fusion):** `Fort Montgomery` (45.00606, -73.34880) -> *FORT BLUNDER (1816)*; `Canada Label` (45.01750, -73.34880) -> *CANADA (QUEBEC) + Flag*; `USA Label` (44.99200, -73.34880) -> *UNITED STATES (NEW YORK) + Flag*
 - **Matched Archival Media (`V3`):** `05_archival_media/Fort_Montgomery_Rouses_Point_NY.jpg` (CC BY-SA 3.0)
 - **On-Screen Callouts:** `BUILT IN THE WRONG COUNTRY`, `ROUSES POINT, NY`
